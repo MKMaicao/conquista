@@ -81,7 +81,9 @@ describe("MatchRoom", () => {
     // "snapshots completos" abaixo, lá para a ABERTURA em vez do fechamento).
     await waitFor(() => expect(screen.queryByRole("button", { name: "Fechar modal" })).not.toBeInTheDocument());
     await user.click(screen.getByRole("button", { name: /Jogadores/i }));
-    expect(await screen.findByText(/4 cartas/)).toBeVisible();
+    // A gaveta de jogadores também entra animada (começa com opacidade 0): numa máquina lenta
+    // (CI) o texto já existe antes de ficar visível, então espera a entrada terminar.
+    await waitFor(() => expect(screen.getByText(/4 cartas/)).toBeVisible());
     expect(screen.queryAllByText("Infantaria")).toHaveLength(0);
   });
 
