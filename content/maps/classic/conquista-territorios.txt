@@ -1,0 +1,76 @@
+CONQUISTA — 74 TERRITÓRIOS
+
+001. Canadá Pacífico | América do Norte | AMÉRICA DO NORTE
+002. Canadá Noroeste | América do Norte | AMÉRICA DO NORTE
+003. Pradarias Canadenses | América do Norte | AMÉRICA DO NORTE
+004. Canadá Central | América do Norte | AMÉRICA DO NORTE
+005. Canadá Oriental | América do Norte | AMÉRICA DO NORTE
+006. Alasca | América do Norte | AMÉRICA DO NORTE
+007. Estados Unidos Oeste | América do Norte | AMÉRICA DO NORTE
+008. Estados Unidos Central | América do Norte | AMÉRICA DO NORTE
+009. Estados Unidos Leste | América do Norte | AMÉRICA DO NORTE
+010. Groenlândia | América do Norte | AMÉRICA DO NORTE
+011. México | América do Norte | AMÉRICA CENTRAL E CARIBE
+012. América Central | América do Norte | AMÉRICA CENTRAL E CARIBE
+013. Cuba e Bahamas | América do Norte | AMÉRICA CENTRAL E CARIBE
+014. Jamaica | América do Norte | AMÉRICA CENTRAL E CARIBE
+015. Hispaniola e Antilhas | América do Norte | AMÉRICA CENTRAL E CARIBE
+016. Argentina | América do Sul | AMÉRICA DO SUL
+017. Chile | América do Sul | AMÉRICA DO SUL
+018. Ilhas Malvinas | América do Sul | AMÉRICA DO SUL
+019. Uruguai | América do Sul | AMÉRICA DO SUL
+020. Bolívia | América do Sul | AMÉRICA DO SUL
+021. Peru | América do Sul | AMÉRICA DO SUL
+022. Brasil e Paraguai | América do Sul | AMÉRICA DO SUL
+023. Colômbia e Equador | América do Sul | AMÉRICA DO SUL
+024. Venezuela e Guianas | América do Sul | AMÉRICA DO SUL
+025. França e Itália | Europa | EUROPA
+026. Islândia | Europa | EUROPA
+027. Escandinávia e Dinamarca | Europa | EUROPA
+028. Ilhas Britânicas | Europa | EUROPA
+029. Península Ibérica | Europa | EUROPA
+030. Alemanha, Benelux e Alpes | Europa | EUROPA
+031. Europa Oriental Norte | Europa | EUROPA
+032. Europa Oriental Sul e Bálcãs | Europa | EUROPA
+033. Magrebe Ocidental | África | ÁFRICA DO NORTE
+034. Magrebe Central | África | ÁFRICA DO NORTE
+035. Egito | África | ÁFRICA DO NORTE
+036. Sudões | África | ÁFRICA DO NORTE
+037. África Ocidental | África | ÁFRICA DO NORTE
+038. Golfo da Guiné | África | ÁFRICA SUBSAARIANA
+039. Níger e Chade | África | ÁFRICA DO NORTE
+040. África Central | África | ÁFRICA SUBSAARIANA
+041. Etiópia | África | ÁFRICA SUBSAARIANA
+042. Eritreia e Djibuti | África | ÁFRICA DO NORTE
+043. Chifre da África | África | ÁFRICA SUBSAARIANA
+044. Tanzânia | África | ÁFRICA SUBSAARIANA
+045. Angola | África | ÁFRICA SUBSAARIANA
+046. África Austral | África | ÁFRICA SUBSAARIANA
+047. Madagascar | África | ÁFRICA SUBSAARIANA
+048. Rússia Ocidental | Ásia | ÁSIA
+049. Rússia Central | Ásia | ÁSIA
+050. Sibéria | Ásia | ÁSIA
+051. Extremo Oriente Russo | Ásia | ÁSIA
+052. Ásia Central | Ásia | ÁSIA
+053. Turquia, Cáucaso e Levante | Ásia | ÁSIA
+054. Irã, Iraque e Arábia | Ásia | ÁSIA
+055. Afeganistão e Paquistão | Ásia | ÁSIA
+056. Índia e vizinhos | Ásia | ÁSIA
+057. China e Taiwan | Ásia | ÁSIA
+058. Mongólia | Ásia | ÁSIA
+059. Coreias | Ásia | ÁSIA
+060. Japão | Ásia | ÁSIA
+061. Tailândia | Ásia | SUDESTE ASIÁTICO
+062. Mianmar e Indochina | Ásia | SUDESTE ASIÁTICO
+063. Malásia e Brunei | Ásia | SUDESTE ASIÁTICO
+064. Singapura | Ásia | SUDESTE ASIÁTICO
+065. Indonésia e Timor-Leste | Ásia | SUDESTE ASIÁTICO
+066. Filipinas | Ásia | SUDESTE ASIÁTICO
+067. Austrália | Oceania | OCEANIA
+068. Sumatra | Oceania | OCEANIA
+069. Papua-Nova Guiné | Oceania | OCEANIA
+070. Ilhas Salomão e Pacífico | Oceania | OCEANIA
+071. Nova Zelândia | Oceania | OCEANIA
+072. Setor Antártico A | Antártida | ANTÁRTIDA
+073. Setor Antártico B | Antártida | ANTÁRTIDA
+074. Setor Antártico C | Antártida | ANTÁRTIDA

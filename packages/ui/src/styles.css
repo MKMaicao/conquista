@@ -1,0 +1,408 @@
+/* ==========================================================================
+   Conquista — design system (Fase 8, "mesa de operações")
+   Um único lugar para tokens e componentes base. As telas em apps/web só
+   compõem estes tokens; nenhuma cor literal deve aparecer fora daqui sem
+   motivo documentado.
+   ========================================================================== */
+
+:root {
+  /* Superfícies */
+  --cq-ink: #06080b;
+  --cq-ink-soft: #0a0d11;
+  --cq-plate: #0f1317;
+  --cq-plate-raised: #171c22;
+  --cq-plate-hover: #1f262d;
+  --cq-sea: #0a1520;
+  --cq-sea-deep: #060e16;
+  --cq-overlay: rgba(3, 5, 7, .78);
+
+  /* Tabuleiro (adendo anti-vibecoder): oceano azul-marinho, peças chapadas, fronteiras escuras */
+  --cq-board-ocean: #030922;
+  --cq-board-ocean-light: #07133a;
+  --cq-board-ocean-line: rgba(35, 74, 150, .12);
+  --cq-board-border: #202839;
+  --cq-board-unowned: #4a5266;
+  --cq-board-route: rgba(255, 255, 255, .8);
+  --cq-board-route-active: #ffb21e;
+  --cq-board-number: #f4f5f7;
+  --cq-board-number-stroke: #222938;
+  --cq-board-number-dark: #151925;
+  --cq-board-select: #ffffff;
+  --cq-board-target: #ff5a24;
+  --cq-board-plate: rgba(4, 8, 24, .92);
+  --cq-board-plate-line: #27314d;
+  --cq-board-frame: #080c18;
+  --cq-board-frame-raised: #0e1424;
+  --cq-board-frame-line: #1f2840;
+
+  /* Iteração 8.1 — sistema único de placas, abas e divisores da sala da partida.
+     Assinatura: recorte a 45° no canto superior esquerdo e no inferior direito ("corte de
+     tabuleiro") + um traço de acento curto à esquerda. Placas são chapadas, sem borda completa
+     e sem sombra de card. */
+  --cq-board-plate-solid: #0b1226;
+  --cq-board-plate-raised: #131b33;
+  --cq-board-plate-hover: #1a2440;
+  --cq-board-ink-muted: #8f98ad;
+  --cq-board-ink-dim: #5e6880;
+  --cq-board-grid: rgba(110, 150, 230, .075);
+  --cq-board-grid-strong: rgba(110, 150, 230, .16);
+  --cq-board-coast: #121828;
+  --cq-board-attack: #e5484d;
+  /* Iteração 8.3 — efeitos do impacto no tabuleiro (clarão, brasa, fogo, fumaça). */
+  --cq-fx-flash: #fff4d6;
+  --cq-fx-ember: #ffbe55;
+  --cq-fx-hot: #ff6b2c;
+  --cq-fx-smoke: #1c2029;
+  --cq-cut: 8px;
+  --cq-cut-sm: 5px;
+  --cq-cut-shape: polygon(var(--cq-cut) 0, 100% 0, 100% calc(100% - var(--cq-cut)), calc(100% - var(--cq-cut)) 100%, 0 100%, 0 var(--cq-cut));
+  --cq-cut-shape-sm: polygon(var(--cq-cut-sm) 0, 100% 0, 100% calc(100% - var(--cq-cut-sm)), calc(100% - var(--cq-cut-sm)) 100%, 0 100%, 0 var(--cq-cut-sm));
+  /* Três papéis tipográficos: título/fase, instrução e número. */
+  --cq-type-title: 800 22px/1 var(--cq-font-display);
+  --cq-type-label: 600 14px/1.1 var(--cq-font-ui);
+  --cq-type-body: 500 14px/1.35 var(--cq-font-body);
+  --cq-type-number: 800 20px/1 var(--cq-font-display);
+
+  /* Linhas */
+  --cq-steel: #2b333c;
+  --cq-steel-strong: #46515c;
+  --cq-hairline: rgba(231, 228, 220, .10);
+
+  /* Texto */
+  --cq-bone: #e7e4dc;
+  --cq-bone-muted: #a9aaa4;
+  --cq-bone-dim: #7a7d7b;
+
+  /* Sinais */
+  --cq-signal: #f2b630;
+  --cq-signal-hover: #ffc94d;
+  --cq-signal-ink: #140f02;
+  --cq-amber: #d9861c;
+  --cq-brass: #a9873f;
+  --cq-danger: #e5484d;
+  --cq-success: #3fbf6f;
+  --cq-info: #38b6d9;
+
+  /* Cores dos jogadores (saturação contida, legíveis sobre o oceano escuro) */
+  --cq-player-cyan: #27c9d8;
+  --cq-player-green: #55ce72;
+  --cq-player-yellow: #f3d348;
+  --cq-player-orange: #f29545;
+  --cq-player-red: #ef5368;
+  --cq-player-purple: #a878e8;
+  --cq-player-blue: #4c8dec;
+  --cq-player-pink: #ed6db1;
+
+  /* Tipografia */
+  --cq-font-display: var(--font-display, "Big Shoulders"), "Arial Narrow", sans-serif;
+  --cq-font-ui: var(--font-ui, "Barlow Condensed"), "Arial Narrow", sans-serif;
+  --cq-font-body: var(--font-body, "Barlow"), system-ui, sans-serif;
+  --cq-text-2xs: 11px;
+  --cq-text-xs: 12px;
+  --cq-text-sm: 13px;
+  --cq-text-md: 15px;
+  --cq-text-lg: 18px;
+  --cq-text-xl: 24px;
+  --cq-text-2xl: 34px;
+  --cq-text-hero: clamp(44px, 6vw, 88px);
+
+  /* Espaço e tamanho */
+  --cq-space-1: 4px; --cq-space-2: 8px; --cq-space-3: 12px; --cq-space-4: 16px;
+  --cq-space-5: 20px; --cq-space-6: 24px; --cq-space-8: 32px; --cq-space-12: 48px;
+  --cq-control-sm: 34px;
+  --cq-control-md: 42px;
+  --cq-control-lg: 52px;
+  --cq-chamfer: 10px;
+  --cq-chamfer-sm: 6px;
+  --cq-radius: 2px;
+
+  /* Sombras e foco */
+  --cq-shadow-panel: 0 18px 48px rgba(0, 0, 0, .55);
+  --cq-shadow-float: 0 10px 30px rgba(0, 0, 0, .6);
+  --cq-focus: 0 0 0 2px var(--cq-ink), 0 0 0 4px var(--cq-signal);
+
+  /* Movimento */
+  --cq-dur-hover: 130ms;
+  --cq-dur-panel: 220ms;
+  --cq-dur-camera: 320ms;
+  --cq-ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Camadas */
+  --cq-z-map-overlay: 4;
+  --cq-z-hud: 6;
+  --cq-z-float: 9;
+  --cq-z-toast: 30;
+  --cq-z-modal: 50;
+  --cq-z-tooltip: 80;
+
+  /* Aliases legados (Fases 1–7) — apontam para os tokens novos. */
+  --cq-bg-deep: var(--cq-ink);
+  --cq-bg-map: var(--cq-sea);
+  --cq-surface: var(--cq-plate);
+  --cq-surface-raised: var(--cq-plate-raised);
+  --cq-surface-hover: var(--cq-plate-hover);
+  --cq-border: var(--cq-steel-strong);
+  --cq-border-subtle: var(--cq-steel);
+  --cq-text: var(--cq-bone);
+  --cq-text-muted: var(--cq-bone-muted);
+  --cq-text-dim: var(--cq-bone-dim);
+  --cq-gold: var(--cq-signal);
+  --cq-gold-hover: var(--cq-signal-hover);
+  --cq-gold-ink: var(--cq-signal-ink);
+  --cq-warning: var(--cq-amber);
+}
+
+/* Chanfro — assinatura geométrica do Conquista (canto superior direito e inferior esquerdo). */
+.cq-chamfer { clip-path: polygon(0 0, calc(100% - var(--cq-chamfer)) 0, 100% var(--cq-chamfer), 100% 100%, var(--cq-chamfer) 100%, 0 calc(100% - var(--cq-chamfer))); }
+
+/* --------------------------------------------------------------------------
+   Botão (GameButton)
+   -------------------------------------------------------------------------- */
+.cq-button {
+  --cut: var(--cq-chamfer-sm);
+  position: relative;
+  min-height: var(--cq-control-md);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font: 700 var(--cq-text-md)/1 var(--cq-font-ui);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  transition: color var(--cq-dur-hover), background-color var(--cq-dur-hover), border-color var(--cq-dur-hover), filter var(--cq-dur-hover);
+}
+.cq-button:focus-visible { outline: 2px solid var(--cq-signal); outline-offset: 3px; clip-path: none; }
+.cq-button:disabled { cursor: not-allowed; }
+.cq-button--primary { color: var(--cq-signal-ink); background: var(--cq-signal); border-color: var(--cq-signal); }
+.cq-button--primary:hover:not(:disabled) { background: var(--cq-signal-hover); }
+.cq-button--primary:active:not(:disabled) { filter: brightness(.92); }
+.cq-button--primary:disabled { color: #5d5a50; background: #2a2a26; border-color: #34342e; }
+.cq-button--secondary { color: var(--cq-bone); background: var(--cq-plate-raised); border-color: var(--cq-steel-strong); }
+.cq-button--secondary:hover:not(:disabled) { background: var(--cq-plate-hover); border-color: var(--cq-bone-dim); }
+.cq-button--secondary:disabled, .cq-button--ghost:disabled { color: var(--cq-bone-dim); opacity: .55; }
+.cq-button--ghost { color: var(--cq-bone-muted); background: transparent; border-color: var(--cq-steel); clip-path: none; }
+.cq-button--ghost:hover:not(:disabled) { color: var(--cq-bone); border-color: var(--cq-steel-strong); background: rgba(231, 228, 220, .04); }
+.cq-button--danger { color: #fff; background: #a3262b; border-color: var(--cq-danger); }
+.cq-button--danger:hover:not(:disabled) { background: #bd2f35; }
+.cq-button--sm { min-height: var(--cq-control-sm); padding: 0 14px; font-size: var(--cq-text-sm); }
+.cq-button--lg { min-height: var(--cq-control-lg); padding: 0 30px; font-size: var(--cq-text-lg); --cut: var(--cq-chamfer); }
+
+/* --------------------------------------------------------------------------
+   Painel (GamePanel)
+   -------------------------------------------------------------------------- */
+.cq-panel {
+  position: relative; min-width: 0;
+  border: 1px solid var(--cq-steel);
+  border-top: 2px solid var(--cq-brass);
+  background: var(--cq-plate);
+  box-shadow: var(--cq-shadow-panel);
+}
+.cq-panel--elevated { background: var(--cq-plate-raised); }
+.cq-panel__header { display: grid; gap: 4px; padding: 16px 20px 12px; border-bottom: 1px solid var(--cq-hairline); }
+.cq-panel__header span { color: var(--cq-brass); font: 700 var(--cq-text-xs)/1 var(--cq-font-ui); letter-spacing: .12em; text-transform: uppercase; }
+.cq-panel__header h2 { margin: 0; color: var(--cq-bone); font: 800 var(--cq-text-xl)/1 var(--cq-font-display); letter-spacing: .02em; text-transform: uppercase; }
+.cq-panel__content { position: relative; padding: 18px 20px 20px; }
+
+/* --------------------------------------------------------------------------
+   Selo de estado (GameBadge / StatusIndicator)
+   -------------------------------------------------------------------------- */
+.cq-badge {
+  width: max-content; min-height: 24px;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 0 8px;
+  border: 1px solid var(--cq-steel);
+  color: var(--cq-bone-muted);
+  background: rgba(0, 0, 0, .25);
+  font: 700 var(--cq-text-xs)/1 var(--cq-font-ui);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.cq-badge__dot { width: 7px; height: 7px; flex: 0 0 7px; background: currentColor; }
+.cq-badge--ready, .cq-badge--connected { color: var(--cq-success); border-color: color-mix(in srgb, var(--cq-success), transparent 60%); }
+.cq-badge--ready .cq-badge__dot { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: 9px; height: 9px; flex-basis: 9px; }
+.cq-badge--disconnected { color: var(--cq-bone-dim); }
+.cq-badge--disconnected .cq-badge__dot { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.cq-badge--afk { color: var(--cq-amber); border-color: color-mix(in srgb, var(--cq-amber), transparent 55%); }
+.cq-badge--afk .cq-badge__dot { animation: cq-blink 1.4s steps(2, jump-none) infinite; }
+.cq-badge--abandoned, .cq-badge--eliminated { color: var(--cq-danger); border-color: color-mix(in srgb, var(--cq-danger), transparent 55%); }
+.cq-badge--abandoned .cq-badge__dot, .cq-badge--eliminated .cq-badge__dot { clip-path: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%); width: 9px; height: 9px; flex-basis: 9px; }
+.cq-badge--host { color: var(--cq-signal); border-color: color-mix(in srgb, var(--cq-signal), transparent 55%); }
+.cq-badge--host .cq-badge__dot { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); width: 10px; height: 10px; flex-basis: 10px; }
+.cq-badge--neutral { color: var(--cq-bone-muted); }
+@keyframes cq-blink { 50% { opacity: .25; } }
+
+/* Indicador de conexão (ConnectionStatus) */
+.cq-connection { display: inline-flex; align-items: center; gap: 7px; color: var(--cq-bone-muted); font: 700 var(--cq-text-xs)/1 var(--cq-font-ui); letter-spacing: .06em; text-transform: uppercase; }
+.cq-connection__bars { display: inline-flex; align-items: end; gap: 2px; height: 12px; }
+.cq-connection__bars i { width: 3px; background: currentColor; }
+.cq-connection__bars i:nth-child(1) { height: 5px; } .cq-connection__bars i:nth-child(2) { height: 8px; } .cq-connection__bars i:nth-child(3) { height: 12px; }
+.cq-connection--connected { color: var(--cq-success); }
+.cq-connection--reconnecting { color: var(--cq-amber); }
+.cq-connection--reconnecting .cq-connection__bars i:nth-child(n+2) { opacity: .25; }
+.cq-connection--reconnecting .cq-connection__bars i { animation: cq-blink 1s steps(2, jump-none) infinite; }
+.cq-connection--offline { color: var(--cq-danger); }
+.cq-connection--offline .cq-connection__bars i { opacity: .25; }
+
+/* --------------------------------------------------------------------------
+   Jogador (PlayerBadge)
+   -------------------------------------------------------------------------- */
+.cq-player {
+  --player-color: var(--cq-player-cyan);
+  position: relative; min-width: 0; min-height: 76px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid var(--cq-steel);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--player-color), transparent 86%), transparent 70%), var(--cq-ink-soft);
+}
+.cq-player::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--player-color); }
+.cq-player--empty { border-style: dashed; background: transparent; }
+.cq-player--empty::before { background: var(--cq-steel); }
+.cq-player__avatar {
+  flex: 0 0 48px; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden;
+  border: 2px solid var(--player-color);
+  color: var(--cq-bone); background: color-mix(in srgb, var(--player-color), var(--cq-ink) 80%);
+  font: 800 var(--cq-text-lg)/1 var(--cq-font-display);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.cq-player__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.cq-player__identity { min-width: 0; display: grid; gap: 5px; justify-items: start; }
+.cq-player__name { max-width: 100%; overflow: hidden; color: var(--cq-bone); font: 800 var(--cq-text-lg)/1 var(--cq-font-ui); letter-spacing: .02em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.cq-player__role { color: var(--player-color); font: 700 var(--cq-text-2xs)/1 var(--cq-font-ui); letter-spacing: .12em; text-transform: uppercase; }
+
+/* --------------------------------------------------------------------------
+   Modal (GameModal)
+   -------------------------------------------------------------------------- */
+.cq-modal__overlay { position: fixed; z-index: var(--cq-z-modal); inset: 0; background: var(--cq-overlay); }
+/* `inset: 0` + `margin: auto` centraliza sem `transform`: o Motion controla `transform` inline
+   para animar `y`/`scale` e apagaria um `translate(-50%, -50%)` vindo do CSS (bug real da Fase 6). */
+.cq-modal {
+  position: fixed; z-index: calc(var(--cq-z-modal) + 1); inset: 0; margin: auto;
+  width: min(calc(100vw - 32px), 560px); height: max-content; max-height: calc(100svh - 48px);
+  display: flex; flex-direction: column; overflow: hidden;
+  padding: 26px 28px 24px;
+  border: 1px solid var(--cq-steel-strong);
+  color: var(--cq-bone); background: var(--cq-plate);
+  box-shadow: 0 30px 90px #000;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+.cq-modal--sm { width: min(calc(100vw - 32px), 440px); }
+.cq-modal--lg { width: min(calc(100vw - 32px), 760px); }
+.cq-modal__signal { position: absolute; top: 0; left: 0; right: 16px; height: 3px; background: var(--cq-signal); }
+.cq-modal__title { margin: 0 44px 6px 0; font: 800 var(--cq-text-2xl)/1 var(--cq-font-display); letter-spacing: .02em; text-transform: uppercase; }
+.cq-modal__description { margin: 0; color: var(--cq-bone-muted); font: 500 var(--cq-text-sm)/1.45 var(--cq-font-body); }
+.cq-modal__body { margin-top: 20px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; color: var(--cq-bone); font: 400 var(--cq-text-md)/1.55 var(--cq-font-body); }
+.cq-modal__close { position: absolute; top: 18px; right: 22px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--cq-steel); color: var(--cq-bone-muted); background: transparent; font: 400 22px/1 var(--cq-font-body); cursor: pointer; transition: color var(--cq-dur-hover), border-color var(--cq-dur-hover); }
+.cq-modal__close:hover { color: var(--cq-bone); border-color: var(--cq-steel-strong); }
+.cq-modal__close:focus-visible { outline: 2px solid var(--cq-signal); outline-offset: 2px; }
+
+/* --------------------------------------------------------------------------
+   Tooltip
+   -------------------------------------------------------------------------- */
+.cq-tooltip { z-index: var(--cq-z-tooltip); max-width: 280px; padding: 8px 11px; border: 1px solid var(--cq-steel-strong); color: var(--cq-bone); background: var(--cq-plate-raised); box-shadow: var(--cq-shadow-float); font: 500 var(--cq-text-sm)/1.4 var(--cq-font-body); animation: cq-tooltip-in .13s ease-out; }
+.cq-tooltip__arrow { fill: var(--cq-plate-raised); }
+@keyframes cq-tooltip-in { from { opacity: 0; transform: translateY(3px); } }
+
+/* --------------------------------------------------------------------------
+   Toast
+   -------------------------------------------------------------------------- */
+.cq-toast { display: flex; align-items: center; gap: 12px; max-width: min(460px, calc(100vw - 32px)); min-height: 40px; padding: 8px 8px 8px 14px; border: 1px solid var(--cq-steel-strong); border-left: 3px solid var(--tone, var(--cq-signal)); color: var(--cq-bone); background: var(--cq-plate); box-shadow: var(--cq-shadow-float); font: 500 var(--cq-text-sm)/1.4 var(--cq-font-body); animation: cq-toast-in var(--cq-dur-panel) var(--cq-ease); }
+.cq-toast > span { flex: 1; }
+.cq-toast--info { --tone: var(--cq-info); } .cq-toast--success { --tone: var(--cq-success); } .cq-toast--warning { --tone: var(--cq-amber); } .cq-toast--danger { --tone: var(--cq-danger); }
+.cq-toast button { width: 28px; height: 28px; flex: 0 0 28px; border: 0; color: var(--cq-bone-muted); background: transparent; font: 400 20px/1 var(--cq-font-body); cursor: pointer; }
+.cq-toast button:hover { color: var(--cq-bone); }
+.cq-toast button:focus-visible { outline: 2px solid var(--cq-signal); }
+@keyframes cq-toast-in { from { opacity: 0; transform: translateY(-6px); } }
+
+/* --------------------------------------------------------------------------
+   Estados vazio e carregando
+   -------------------------------------------------------------------------- */
+.cq-empty { display: grid; justify-items: center; gap: 8px; padding: 28px 16px; color: var(--cq-bone-muted); text-align: center; }
+.cq-empty__icon { width: 44px; height: 44px; display: grid; place-items: center; border: 1px dashed var(--cq-steel-strong); color: var(--cq-brass); font: 800 22px/1 var(--cq-font-display); }
+.cq-empty strong { color: var(--cq-bone); font: 800 var(--cq-text-lg)/1 var(--cq-font-ui); letter-spacing: .04em; text-transform: uppercase; }
+.cq-empty p { max-width: 320px; margin: 0; font: 400 var(--cq-text-sm)/1.5 var(--cq-font-body); }
+.cq-loading { display: grid; justify-items: center; gap: 14px; color: var(--cq-bone-muted); font: 700 var(--cq-text-md)/1 var(--cq-font-ui); letter-spacing: .14em; text-transform: uppercase; }
+.cq-loading__bar { position: relative; width: 180px; height: 3px; overflow: hidden; background: var(--cq-steel); }
+.cq-loading__bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: var(--cq-signal); animation: cq-loading 1.1s var(--cq-ease) infinite; }
+@keyframes cq-loading { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+/* --------------------------------------------------------------------------
+   Seletor numérico compacto (CompactStepper)
+   -------------------------------------------------------------------------- */
+.troop-stepper { display: flex; align-items: center; gap: 6px; }
+.troop-stepper:focus-visible { outline: 2px solid var(--cq-signal); outline-offset: 4px; }
+.troop-stepper > button:not(.cq-button) { min-width: var(--cq-control-md); min-height: var(--cq-control-md); border: 1px solid var(--cq-steel-strong); color: var(--cq-bone); background: var(--cq-plate-raised); font: 700 20px/1 var(--cq-font-ui); cursor: pointer; transition: background-color var(--cq-dur-hover), border-color var(--cq-dur-hover); }
+.troop-stepper > button:not(.cq-button):hover:not(:disabled) { background: var(--cq-plate-hover); border-color: var(--cq-bone-dim); }
+.troop-stepper > button:not(.cq-button):disabled { opacity: .35; cursor: not-allowed; }
+.troop-stepper__value { min-width: 64px; display: grid; justify-items: center; gap: 2px; }
+.troop-stepper__value > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.troop-stepper__value output { min-width: 64px; min-height: var(--cq-control-md); display: grid; place-items: center; border: 1px solid var(--cq-signal); color: var(--cq-bone); background: var(--cq-ink); font: 800 24px/1 var(--cq-font-ui); font-variant-numeric: tabular-nums; }
+.troop-stepper__value small { color: var(--cq-bone-dim); font: 700 var(--cq-text-2xs)/1 var(--cq-font-ui); letter-spacing: .08em; text-transform: uppercase; }
+.troop-stepper .troop-stepper__max { min-width: auto; white-space: nowrap; padding: 0 10px; font-size: var(--cq-text-xs); letter-spacing: .06em; text-transform: uppercase; }
+
+/* --------------------------------------------------------------------------
+   Trilha de turno (PhaseIndicator) — peça única: trilho escuro com recorte de tabuleiro,
+   marcos em losango ligados por uma linha e barra de progresso na base.
+   -------------------------------------------------------------------------- */
+.phase-indicator { position: relative; display: flex; align-items: stretch; min-width: 0; }
+.phase-indicator__track { position: relative; margin: 0; padding: 0 16px 0 14px; display: flex; align-items: center; gap: 0; list-style: none; background: var(--cq-board-plate-solid, var(--cq-ink-soft)); clip-path: var(--cq-cut-shape-sm); }
+.phase-indicator__track::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: calc(var(--phase-progress, 0) * 100%); background: var(--cq-signal); transition: width var(--cq-dur-panel) var(--cq-ease); }
+.phase-indicator__track li { position: relative; min-height: 100%; display: flex; align-items: center; gap: 7px; padding: 0 10px; color: var(--cq-board-ink-dim, var(--cq-bone-dim)); font: 600 var(--cq-text-sm)/1 var(--cq-font-ui); letter-spacing: .03em; white-space: nowrap; }
+.phase-indicator__track li + li::before { content: ""; width: 16px; height: 1px; margin: 0 6px 0 -6px; background: var(--cq-board-ink-dim, var(--cq-steel-strong)); }
+.phase-indicator__track i { width: 9px; height: 9px; display: grid; place-items: center; border: 1.5px solid currentColor; transform: rotate(45deg); font-style: normal; }
+.phase-indicator__track .is-complete { color: var(--cq-board-ink-muted, var(--cq-bone-muted)); }
+.phase-indicator__track .is-complete i { width: auto; height: auto; border: 0; transform: none; color: var(--cq-success); font: 800 var(--cq-text-xs)/1 var(--cq-font-ui); }
+.phase-indicator__track .is-current { color: var(--cq-bone); font: 800 var(--cq-text-md)/1 var(--cq-font-display); letter-spacing: .06em; text-transform: uppercase; }
+.phase-indicator__track .is-current i { border-color: var(--cq-signal); background: var(--cq-signal); }
+.phase-indicator__wait { min-width: 120px; display: grid; align-content: center; gap: 4px; padding: 0 16px 0 0; margin-right: 10px; color: var(--cq-bone); font: 800 var(--cq-text-md)/1 var(--cq-font-ui); letter-spacing: .06em; text-transform: uppercase; }
+.phase-indicator__wait small { color: var(--cq-bone-dim); font: 600 var(--cq-text-2xs)/1 var(--cq-font-ui); letter-spacing: .04em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Cartão de mapa (seletor de campanha)
+   -------------------------------------------------------------------------- */
+.cq-map-card {
+  position: relative; min-width: 0; min-height: 0;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto auto;
+  overflow: hidden; padding: 0;
+  border: 1px solid var(--cq-steel);
+  color: var(--cq-bone); background: var(--cq-plate);
+  text-align: left; cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  transition: border-color var(--cq-dur-hover), background-color var(--cq-dur-hover);
+}
+.cq-map-card:hover:not(:disabled) { border-color: var(--cq-steel-strong); background: var(--cq-plate-raised); }
+.cq-map-card:focus-visible { outline: 2px solid var(--cq-signal); outline-offset: 4px; clip-path: none; }
+.cq-map-card--selected { border-color: var(--cq-signal); box-shadow: inset 0 0 0 1px var(--cq-signal); }
+.cq-map-card:disabled { cursor: not-allowed; color: var(--cq-bone-muted); }
+.cq-map-card__art { position: relative; min-height: 120px; display: block; overflow: hidden; background-color: var(--cq-sea-deep); }
+.cq-map-card__art::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(231,228,220,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(231,228,220,.05) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
+.cq-map-card__art--continents { background: linear-gradient(180deg, transparent 55%, var(--cq-plate)), url("/backgrounds/conquista-mapa-mundial.png") 48% 46% / cover no-repeat, var(--cq-sea-deep); }
+.cq-map-card__art--citadel, .cq-map-card__art--archipelago { filter: grayscale(1); opacity: .55; }
+.cq-map-card__art span, .cq-map-card__art i { position: absolute; display: block; }
+.cq-map-card__art--continents span, .cq-map-card__art--continents i { display: none; }
+.cq-map-card__art--citadel span:nth-child(1) { left: 22%; right: 22%; bottom: 0; height: 58%; background: #3b434b; clip-path: polygon(0 100%, 0 40%, 12% 40%, 12% 14%, 24% 14%, 24% 40%, 42% 40%, 42% 0, 58% 0, 58% 40%, 76% 40%, 76% 14%, 88% 14%, 88% 40%, 100% 40%, 100% 100%); }
+.cq-map-card__art--citadel span:nth-child(2) { left: 0; right: 0; bottom: 0; height: 18%; background: #20262c; }
+.cq-map-card__art--citadel span:nth-child(3), .cq-map-card__art--citadel i { display: none; }
+.cq-map-card__art--archipelago span { background: #3b434b; }
+.cq-map-card__art--archipelago span:nth-child(1) { width: 30%; height: 22%; left: 12%; top: 26%; clip-path: polygon(10% 30%, 40% 0, 80% 10%, 100% 55%, 70% 100%, 20% 85%, 0 60%); }
+.cq-map-card__art--archipelago span:nth-child(2) { width: 24%; height: 18%; right: 14%; top: 46%; clip-path: polygon(0 40%, 35% 0, 90% 15%, 100% 70%, 50% 100%, 10% 85%); }
+.cq-map-card__art--archipelago span:nth-child(3) { width: 15%; height: 13%; left: 44%; bottom: 14%; clip-path: polygon(0 30%, 50% 0, 100% 40%, 70% 100%, 15% 90%); }
+.cq-map-card__art--archipelago i { width: 46%; left: 30%; top: 48%; border-top: 1px dashed var(--cq-bone-dim); transform: rotate(-10deg); }
+.cq-map-card__content { position: relative; display: grid; align-content: start; gap: 8px; padding: 16px 20px 14px; background: var(--cq-plate); }
+.cq-map-card__badge { width: max-content; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid currentColor; color: var(--cq-signal); font: 700 var(--cq-text-2xs)/1 var(--cq-font-ui); letter-spacing: .1em; text-transform: uppercase; }
+.cq-map-card:disabled .cq-map-card__badge { color: var(--cq-bone-dim); }
+.cq-map-card__badge svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.cq-map-card__content strong { font: 800 var(--cq-text-2xl)/.95 var(--cq-font-display); letter-spacing: .01em; text-transform: uppercase; }
+.cq-map-card__content > span:not(.cq-map-card__badge):not(.cq-map-card__meta) { color: var(--cq-bone-muted); font: 400 var(--cq-text-sm)/1.45 var(--cq-font-body); }
+.cq-map-card__meta { display: grid; gap: 4px; }
+.cq-map-card__meta small { color: var(--cq-bone-muted); font: 700 var(--cq-text-sm)/1.4 var(--cq-font-ui); letter-spacing: .06em; text-transform: uppercase; white-space: pre-line; }
+.cq-map-card__action { min-height: 46px; display: grid; place-items: center; padding: 0 14px; border-top: 1px solid var(--cq-hairline); color: var(--cq-bone-muted); font: 700 var(--cq-text-md)/1 var(--cq-font-ui); letter-spacing: .1em; text-transform: uppercase; }
+.cq-map-card:not(:disabled):not(.cq-map-card--selected):hover .cq-map-card__action { color: var(--cq-bone); }
+.cq-map-card--selected .cq-map-card__action { color: var(--cq-signal-ink); background: var(--cq-signal); border-top-color: var(--cq-signal); }
+.cq-map-card:disabled .cq-map-card__action { color: var(--cq-bone-dim); }

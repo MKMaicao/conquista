@@ -1,0 +1,2516 @@
+{
+  "territory_count": 74,
+  "land_connections": 98,
+  "sea_connections": 35,
+  "territories": [
+    {
+      "number": 1,
+      "code": "CAN-P",
+      "name": "Canadá Pacífico",
+      "continent": "north_america",
+      "region": "north_core",
+      "neighbors": [
+        {
+          "code": "USA-AK",
+          "name": "Alasca",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAN-NW",
+          "name": "Canadá Noroeste",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAN-PR",
+          "name": "Pradarias Canadenses",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "code": "CAN-NW",
+      "name": "Canadá Noroeste",
+      "continent": "north_america",
+      "region": "north_core",
+      "neighbors": [
+        {
+          "code": "CAN-C",
+          "name": "Canadá Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAN-P",
+          "name": "Canadá Pacífico",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAN-PR",
+          "name": "Pradarias Canadenses",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "code": "CAN-PR",
+      "name": "Pradarias Canadenses",
+      "continent": "north_america",
+      "region": "north_core",
+      "neighbors": [
+        {
+          "code": "CAN-C",
+          "name": "Canadá Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAN-NW",
+          "name": "Canadá Noroeste",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAN-P",
+          "name": "Canadá Pacífico",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "USA-W",
+          "name": "Estados Unidos Oeste",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "code": "CAN-C",
+      "name": "Canadá Central",
+      "continent": "north_america",
+      "region": "north_core",
+      "neighbors": [
+        {
+          "code": "CAN-NW",
+          "name": "Canadá Noroeste",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAN-E",
+          "name": "Canadá Oriental",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "USA-C",
+          "name": "Estados Unidos Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "USA-E",
+          "name": "Estados Unidos Leste",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAN-PR",
+          "name": "Pradarias Canadenses",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "code": "CAN-E",
+      "name": "Canadá Oriental",
+      "continent": "north_america",
+      "region": "north_core",
+      "neighbors": [
+        {
+          "code": "CAN-C",
+          "name": "Canadá Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "USA-E",
+          "name": "Estados Unidos Leste",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "code": "USA-AK",
+      "name": "Alasca",
+      "continent": "north_america",
+      "region": "north_core",
+      "neighbors": [
+        {
+          "code": "CAN-P",
+          "name": "Canadá Pacífico",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "USA-W",
+          "name": "Estados Unidos Oeste",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-E",
+          "name": "Extremo Oriente Russo",
+          "type": "marítima",
+          "route": "Estreito de Bering"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "code": "USA-W",
+      "name": "Estados Unidos Oeste",
+      "continent": "north_america",
+      "region": "north_core",
+      "neighbors": [
+        {
+          "code": "USA-AK",
+          "name": "Alasca",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "USA-C",
+          "name": "Estados Unidos Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MEX",
+          "name": "México",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAN-PR",
+          "name": "Pradarias Canadenses",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "code": "USA-C",
+      "name": "Estados Unidos Central",
+      "continent": "north_america",
+      "region": "north_core",
+      "neighbors": [
+        {
+          "code": "CAN-C",
+          "name": "Canadá Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "USA-E",
+          "name": "Estados Unidos Leste",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "USA-W",
+          "name": "Estados Unidos Oeste",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MEX",
+          "name": "México",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "code": "USA-E",
+      "name": "Estados Unidos Leste",
+      "continent": "north_america",
+      "region": "north_core",
+      "neighbors": [
+        {
+          "code": "CAN-C",
+          "name": "Canadá Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAN-E",
+          "name": "Canadá Oriental",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "USA-C",
+          "name": "Estados Unidos Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "GRL",
+          "name": "Groenlândia",
+          "type": "marítima",
+          "route": "Atlântico Norte"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "code": "GRL",
+      "name": "Groenlândia",
+      "continent": "north_america",
+      "region": "north_core",
+      "neighbors": [
+        {
+          "code": "USA-E",
+          "name": "Estados Unidos Leste",
+          "type": "marítima",
+          "route": "Atlântico Norte"
+        },
+        {
+          "code": "ISL",
+          "name": "Islândia",
+          "type": "marítima",
+          "route": "Atlântico Norte"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "code": "MEX",
+      "name": "México",
+      "continent": "north_america",
+      "region": "central_caribbean",
+      "neighbors": [
+        {
+          "code": "CAM",
+          "name": "América Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CUBN",
+          "name": "Cuba e Bahamas",
+          "type": "marítima",
+          "route": "Golfo do México"
+        },
+        {
+          "code": "USA-C",
+          "name": "Estados Unidos Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "USA-W",
+          "name": "Estados Unidos Oeste",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "code": "CAM",
+      "name": "América Central",
+      "continent": "north_america",
+      "region": "central_caribbean",
+      "neighbors": [
+        {
+          "code": "COL",
+          "name": "Colômbia e Equador",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MEX",
+          "name": "México",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "code": "CUBN",
+      "name": "Cuba e Bahamas",
+      "continent": "north_america",
+      "region": "central_caribbean",
+      "neighbors": [
+        {
+          "code": "ANT",
+          "name": "Hispaniola e Antilhas",
+          "type": "marítima",
+          "route": "Caribe Norte"
+        },
+        {
+          "code": "JAM",
+          "name": "Jamaica",
+          "type": "marítima",
+          "route": "Caribe"
+        },
+        {
+          "code": "MEX",
+          "name": "México",
+          "type": "marítima",
+          "route": "Golfo do México"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "code": "JAM",
+      "name": "Jamaica",
+      "continent": "north_america",
+      "region": "central_caribbean",
+      "neighbors": [
+        {
+          "code": "CUBN",
+          "name": "Cuba e Bahamas",
+          "type": "marítima",
+          "route": "Caribe"
+        },
+        {
+          "code": "ANT",
+          "name": "Hispaniola e Antilhas",
+          "type": "marítima",
+          "route": "Caribe"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "code": "ANT",
+      "name": "Hispaniola e Antilhas",
+      "continent": "north_america",
+      "region": "central_caribbean",
+      "neighbors": [
+        {
+          "code": "CUBN",
+          "name": "Cuba e Bahamas",
+          "type": "marítima",
+          "route": "Caribe Norte"
+        },
+        {
+          "code": "JAM",
+          "name": "Jamaica",
+          "type": "marítima",
+          "route": "Caribe"
+        },
+        {
+          "code": "VEN",
+          "name": "Venezuela e Guianas",
+          "type": "marítima",
+          "route": "Caribe Sul"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "code": "ARG",
+      "name": "Argentina",
+      "continent": "south_america",
+      "region": "south_america",
+      "neighbors": [
+        {
+          "code": "BOL",
+          "name": "Bolívia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "BRA",
+          "name": "Brasil e Paraguai",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CHL",
+          "name": "Chile",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "FLK",
+          "name": "Ilhas Malvinas",
+          "type": "marítima",
+          "route": "Atlântico Sul"
+        },
+        {
+          "code": "URY",
+          "name": "Uruguai",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "code": "CHL",
+      "name": "Chile",
+      "continent": "south_america",
+      "region": "south_america",
+      "neighbors": [
+        {
+          "code": "ARG",
+          "name": "Argentina",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "BOL",
+          "name": "Bolívia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "PER",
+          "name": "Peru",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "ANT-A",
+          "name": "Setor Antártico A",
+          "type": "marítima",
+          "route": "Rota Polar Sul-Americana"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "code": "FLK",
+      "name": "Ilhas Malvinas",
+      "continent": "south_america",
+      "region": "south_america",
+      "neighbors": [
+        {
+          "code": "ARG",
+          "name": "Argentina",
+          "type": "marítima",
+          "route": "Atlântico Sul"
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "code": "URY",
+      "name": "Uruguai",
+      "continent": "south_america",
+      "region": "south_america",
+      "neighbors": [
+        {
+          "code": "ARG",
+          "name": "Argentina",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "BRA",
+          "name": "Brasil e Paraguai",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "code": "BOL",
+      "name": "Bolívia",
+      "continent": "south_america",
+      "region": "south_america",
+      "neighbors": [
+        {
+          "code": "ARG",
+          "name": "Argentina",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "BRA",
+          "name": "Brasil e Paraguai",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CHL",
+          "name": "Chile",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "PER",
+          "name": "Peru",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "code": "PER",
+      "name": "Peru",
+      "continent": "south_america",
+      "region": "south_america",
+      "neighbors": [
+        {
+          "code": "BOL",
+          "name": "Bolívia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "BRA",
+          "name": "Brasil e Paraguai",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CHL",
+          "name": "Chile",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "COL",
+          "name": "Colômbia e Equador",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "code": "BRA",
+      "name": "Brasil e Paraguai",
+      "continent": "south_america",
+      "region": "south_america",
+      "neighbors": [
+        {
+          "code": "ARG",
+          "name": "Argentina",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "BOL",
+          "name": "Bolívia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "COL",
+          "name": "Colômbia e Equador",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "PER",
+          "name": "Peru",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "URY",
+          "name": "Uruguai",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "VEN",
+          "name": "Venezuela e Guianas",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "WAF",
+          "name": "África Ocidental",
+          "type": "marítima",
+          "route": "Ponte Brasil–África"
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "code": "COL",
+      "name": "Colômbia e Equador",
+      "continent": "south_america",
+      "region": "south_america",
+      "neighbors": [
+        {
+          "code": "CAM",
+          "name": "América Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "BRA",
+          "name": "Brasil e Paraguai",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "PER",
+          "name": "Peru",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "VEN",
+          "name": "Venezuela e Guianas",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "code": "VEN",
+      "name": "Venezuela e Guianas",
+      "continent": "south_america",
+      "region": "south_america",
+      "neighbors": [
+        {
+          "code": "BRA",
+          "name": "Brasil e Paraguai",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "COL",
+          "name": "Colômbia e Equador",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "ANT",
+          "name": "Hispaniola e Antilhas",
+          "type": "marítima",
+          "route": "Caribe Sul"
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "code": "FRA",
+      "name": "França e Itália",
+      "continent": "europe",
+      "region": "europe",
+      "neighbors": [
+        {
+          "code": "DEB",
+          "name": "Alemanha, Benelux e Alpes",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "EUS",
+          "name": "Europa Oriental Sul e Bálcãs",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "BRI",
+          "name": "Ilhas Britânicas",
+          "type": "marítima",
+          "route": "Canal da Mancha"
+        },
+        {
+          "code": "MAG-C",
+          "name": "Magrebe Central",
+          "type": "marítima",
+          "route": "Mediterrâneo Central"
+        },
+        {
+          "code": "IBE",
+          "name": "Península Ibérica",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "code": "ISL",
+      "name": "Islândia",
+      "continent": "europe",
+      "region": "europe",
+      "neighbors": [
+        {
+          "code": "GRL",
+          "name": "Groenlândia",
+          "type": "marítima",
+          "route": "Atlântico Norte"
+        },
+        {
+          "code": "BRI",
+          "name": "Ilhas Britânicas",
+          "type": "marítima",
+          "route": "Atlântico Norte"
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "code": "NOR3",
+      "name": "Escandinávia e Dinamarca",
+      "continent": "europe",
+      "region": "europe",
+      "neighbors": [
+        {
+          "code": "DEB",
+          "name": "Alemanha, Benelux e Alpes",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-W",
+          "name": "Rússia Ocidental",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "code": "BRI",
+      "name": "Ilhas Britânicas",
+      "continent": "europe",
+      "region": "europe",
+      "neighbors": [
+        {
+          "code": "FRA",
+          "name": "França e Itália",
+          "type": "marítima",
+          "route": "Canal da Mancha"
+        },
+        {
+          "code": "ISL",
+          "name": "Islândia",
+          "type": "marítima",
+          "route": "Atlântico Norte"
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "code": "IBE",
+      "name": "Península Ibérica",
+      "continent": "europe",
+      "region": "europe",
+      "neighbors": [
+        {
+          "code": "FRA",
+          "name": "França e Itália",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MAG-W",
+          "name": "Magrebe Ocidental",
+          "type": "marítima",
+          "route": "Estreito de Gibraltar"
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "code": "DEB",
+      "name": "Alemanha, Benelux e Alpes",
+      "continent": "europe",
+      "region": "europe",
+      "neighbors": [
+        {
+          "code": "NOR3",
+          "name": "Escandinávia e Dinamarca",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "EUN",
+          "name": "Europa Oriental Norte",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "EUS",
+          "name": "Europa Oriental Sul e Bálcãs",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "FRA",
+          "name": "França e Itália",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 31,
+      "code": "EUN",
+      "name": "Europa Oriental Norte",
+      "continent": "europe",
+      "region": "europe",
+      "neighbors": [
+        {
+          "code": "DEB",
+          "name": "Alemanha, Benelux e Alpes",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "EUS",
+          "name": "Europa Oriental Sul e Bálcãs",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-W",
+          "name": "Rússia Ocidental",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 32,
+      "code": "EUS",
+      "name": "Europa Oriental Sul e Bálcãs",
+      "continent": "europe",
+      "region": "europe",
+      "neighbors": [
+        {
+          "code": "DEB",
+          "name": "Alemanha, Benelux e Alpes",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "EUN",
+          "name": "Europa Oriental Norte",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "FRA",
+          "name": "França e Itália",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-W",
+          "name": "Rússia Ocidental",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "TUR",
+          "name": "Turquia, Cáucaso e Levante",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 33,
+      "code": "MAG-W",
+      "name": "Magrebe Ocidental",
+      "continent": "africa",
+      "region": "north_africa",
+      "neighbors": [
+        {
+          "code": "MAG-C",
+          "name": "Magrebe Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "IBE",
+          "name": "Península Ibérica",
+          "type": "marítima",
+          "route": "Estreito de Gibraltar"
+        },
+        {
+          "code": "WAF",
+          "name": "África Ocidental",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 34,
+      "code": "MAG-C",
+      "name": "Magrebe Central",
+      "continent": "africa",
+      "region": "north_africa",
+      "neighbors": [
+        {
+          "code": "EGY",
+          "name": "Egito",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "FRA",
+          "name": "França e Itália",
+          "type": "marítima",
+          "route": "Mediterrâneo Central"
+        },
+        {
+          "code": "MAG-W",
+          "name": "Magrebe Ocidental",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SAH2",
+          "name": "Níger e Chade",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SUD",
+          "name": "Sudões",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "WAF",
+          "name": "África Ocidental",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 35,
+      "code": "EGY",
+      "name": "Egito",
+      "continent": "africa",
+      "region": "north_africa",
+      "neighbors": [
+        {
+          "code": "MAG-C",
+          "name": "Magrebe Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SUD",
+          "name": "Sudões",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "TUR",
+          "name": "Turquia, Cáucaso e Levante",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 36,
+      "code": "SUD",
+      "name": "Sudões",
+      "continent": "africa",
+      "region": "north_africa",
+      "neighbors": [
+        {
+          "code": "HOA",
+          "name": "Chifre da África",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "EGY",
+          "name": "Egito",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "ERD",
+          "name": "Eritreia e Djibuti",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "ETH",
+          "name": "Etiópia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "GOG",
+          "name": "Golfo da Guiné",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MAG-C",
+          "name": "Magrebe Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SAH2",
+          "name": "Níger e Chade",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "AFC",
+          "name": "África Central",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 37,
+      "code": "WAF",
+      "name": "África Ocidental",
+      "continent": "africa",
+      "region": "north_africa",
+      "neighbors": [
+        {
+          "code": "BRA",
+          "name": "Brasil e Paraguai",
+          "type": "marítima",
+          "route": "Ponte Brasil–África"
+        },
+        {
+          "code": "GOG",
+          "name": "Golfo da Guiné",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MAG-C",
+          "name": "Magrebe Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MAG-W",
+          "name": "Magrebe Ocidental",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SAH2",
+          "name": "Níger e Chade",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 38,
+      "code": "GOG",
+      "name": "Golfo da Guiné",
+      "continent": "africa",
+      "region": "sub_africa",
+      "neighbors": [
+        {
+          "code": "SAH2",
+          "name": "Níger e Chade",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SUD",
+          "name": "Sudões",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "AFC",
+          "name": "África Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "WAF",
+          "name": "África Ocidental",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 39,
+      "code": "SAH2",
+      "name": "Níger e Chade",
+      "continent": "africa",
+      "region": "north_africa",
+      "neighbors": [
+        {
+          "code": "GOG",
+          "name": "Golfo da Guiné",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MAG-C",
+          "name": "Magrebe Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SUD",
+          "name": "Sudões",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "WAF",
+          "name": "África Ocidental",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 40,
+      "code": "AFC",
+      "name": "África Central",
+      "continent": "africa",
+      "region": "sub_africa",
+      "neighbors": [
+        {
+          "code": "AGO",
+          "name": "Angola",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "HOA",
+          "name": "Chifre da África",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "GOG",
+          "name": "Golfo da Guiné",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SUD",
+          "name": "Sudões",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "TZA",
+          "name": "Tanzânia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SAFR",
+          "name": "África Austral",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 41,
+      "code": "ETH",
+      "name": "Etiópia",
+      "continent": "africa",
+      "region": "sub_africa",
+      "neighbors": [
+        {
+          "code": "HOA",
+          "name": "Chifre da África",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "ERD",
+          "name": "Eritreia e Djibuti",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SUD",
+          "name": "Sudões",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 42,
+      "code": "ERD",
+      "name": "Eritreia e Djibuti",
+      "continent": "africa",
+      "region": "north_africa",
+      "neighbors": [
+        {
+          "code": "HOA",
+          "name": "Chifre da África",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "ETH",
+          "name": "Etiópia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SUD",
+          "name": "Sudões",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 43,
+      "code": "HOA",
+      "name": "Chifre da África",
+      "continent": "africa",
+      "region": "sub_africa",
+      "neighbors": [
+        {
+          "code": "ERD",
+          "name": "Eritreia e Djibuti",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "ETH",
+          "name": "Etiópia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SUD",
+          "name": "Sudões",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "TZA",
+          "name": "Tanzânia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "AFC",
+          "name": "África Central",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "code": "TZA",
+      "name": "Tanzânia",
+      "continent": "africa",
+      "region": "sub_africa",
+      "neighbors": [
+        {
+          "code": "HOA",
+          "name": "Chifre da África",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SAFR",
+          "name": "África Austral",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "AFC",
+          "name": "África Central",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "code": "AGO",
+      "name": "Angola",
+      "continent": "africa",
+      "region": "sub_africa",
+      "neighbors": [
+        {
+          "code": "SAFR",
+          "name": "África Austral",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "AFC",
+          "name": "África Central",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "code": "SAFR",
+      "name": "África Austral",
+      "continent": "africa",
+      "region": "sub_africa",
+      "neighbors": [
+        {
+          "code": "AGO",
+          "name": "Angola",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MDG",
+          "name": "Madagascar",
+          "type": "marítima",
+          "route": "Canal de Moçambique"
+        },
+        {
+          "code": "ANT-B",
+          "name": "Setor Antártico B",
+          "type": "marítima",
+          "route": "Rota Polar Africana"
+        },
+        {
+          "code": "TZA",
+          "name": "Tanzânia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "AFC",
+          "name": "África Central",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 47,
+      "code": "MDG",
+      "name": "Madagascar",
+      "continent": "africa",
+      "region": "sub_africa",
+      "neighbors": [
+        {
+          "code": "SAFR",
+          "name": "África Austral",
+          "type": "marítima",
+          "route": "Canal de Moçambique"
+        }
+      ]
+    },
+    {
+      "number": 48,
+      "code": "RUS-W",
+      "name": "Rússia Ocidental",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "NOR3",
+          "name": "Escandinávia e Dinamarca",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "EUN",
+          "name": "Europa Oriental Norte",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "EUS",
+          "name": "Europa Oriental Sul e Bálcãs",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-C",
+          "name": "Rússia Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "TUR",
+          "name": "Turquia, Cáucaso e Levante",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAS",
+          "name": "Ásia Central",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 49,
+      "code": "RUS-C",
+      "name": "Rússia Central",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "CHN",
+          "name": "China e Taiwan",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MNG",
+          "name": "Mongólia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-W",
+          "name": "Rússia Ocidental",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-S",
+          "name": "Sibéria",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAS",
+          "name": "Ásia Central",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 50,
+      "code": "RUS-S",
+      "name": "Sibéria",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "CHN",
+          "name": "China e Taiwan",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "KOR",
+          "name": "Coreias",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-E",
+          "name": "Extremo Oriente Russo",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MNG",
+          "name": "Mongólia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-C",
+          "name": "Rússia Central",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 51,
+      "code": "RUS-E",
+      "name": "Extremo Oriente Russo",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "USA-AK",
+          "name": "Alasca",
+          "type": "marítima",
+          "route": "Estreito de Bering"
+        },
+        {
+          "code": "JPN",
+          "name": "Japão",
+          "type": "marítima",
+          "route": "Mar de Okhotsk"
+        },
+        {
+          "code": "RUS-S",
+          "name": "Sibéria",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 52,
+      "code": "CAS",
+      "name": "Ásia Central",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "AFPK",
+          "name": "Afeganistão e Paquistão",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CHN",
+          "name": "China e Taiwan",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "IRN",
+          "name": "Irã, Iraque e Arábia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-C",
+          "name": "Rússia Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-W",
+          "name": "Rússia Ocidental",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 53,
+      "code": "TUR",
+      "name": "Turquia, Cáucaso e Levante",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "EGY",
+          "name": "Egito",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "EUS",
+          "name": "Europa Oriental Sul e Bálcãs",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "IRN",
+          "name": "Irã, Iraque e Arábia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-W",
+          "name": "Rússia Ocidental",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 54,
+      "code": "IRN",
+      "name": "Irã, Iraque e Arábia",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "AFPK",
+          "name": "Afeganistão e Paquistão",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "TUR",
+          "name": "Turquia, Cáucaso e Levante",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAS",
+          "name": "Ásia Central",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 55,
+      "code": "AFPK",
+      "name": "Afeganistão e Paquistão",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "CHN",
+          "name": "China e Taiwan",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "IRN",
+          "name": "Irã, Iraque e Arábia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAS",
+          "name": "Ásia Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "INBG",
+          "name": "Índia e vizinhos",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 56,
+      "code": "INBG",
+      "name": "Índia e vizinhos",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "AFPK",
+          "name": "Afeganistão e Paquistão",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CHN",
+          "name": "China e Taiwan",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "IDC",
+          "name": "Mianmar e Indochina",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 57,
+      "code": "CHN",
+      "name": "China e Taiwan",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "AFPK",
+          "name": "Afeganistão e Paquistão",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "KOR",
+          "name": "Coreias",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "PHL",
+          "name": "Filipinas",
+          "type": "marítima",
+          "route": "Mar das Filipinas"
+        },
+        {
+          "code": "IDC",
+          "name": "Mianmar e Indochina",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "MNG",
+          "name": "Mongólia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-C",
+          "name": "Rússia Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-S",
+          "name": "Sibéria",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "CAS",
+          "name": "Ásia Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "INBG",
+          "name": "Índia e vizinhos",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 58,
+      "code": "MNG",
+      "name": "Mongólia",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "CHN",
+          "name": "China e Taiwan",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-C",
+          "name": "Rússia Central",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "RUS-S",
+          "name": "Sibéria",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 59,
+      "code": "KOR",
+      "name": "Coreias",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "CHN",
+          "name": "China e Taiwan",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "JPN",
+          "name": "Japão",
+          "type": "marítima",
+          "route": "Mar do Japão"
+        },
+        {
+          "code": "RUS-S",
+          "name": "Sibéria",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 60,
+      "code": "JPN",
+      "name": "Japão",
+      "continent": "asia",
+      "region": "asia_core",
+      "neighbors": [
+        {
+          "code": "KOR",
+          "name": "Coreias",
+          "type": "marítima",
+          "route": "Mar do Japão"
+        },
+        {
+          "code": "RUS-E",
+          "name": "Extremo Oriente Russo",
+          "type": "marítima",
+          "route": "Mar de Okhotsk"
+        },
+        {
+          "code": "PHL",
+          "name": "Filipinas",
+          "type": "marítima",
+          "route": "Pacífico Ocidental"
+        }
+      ]
+    },
+    {
+      "number": 61,
+      "code": "THA",
+      "name": "Tailândia",
+      "continent": "asia",
+      "region": "southeast_asia",
+      "neighbors": [
+        {
+          "code": "MYB",
+          "name": "Malásia e Brunei",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "IDC",
+          "name": "Mianmar e Indochina",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 62,
+      "code": "IDC",
+      "name": "Mianmar e Indochina",
+      "continent": "asia",
+      "region": "southeast_asia",
+      "neighbors": [
+        {
+          "code": "CHN",
+          "name": "China e Taiwan",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "THA",
+          "name": "Tailândia",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "INBG",
+          "name": "Índia e vizinhos",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 63,
+      "code": "MYB",
+      "name": "Malásia e Brunei",
+      "continent": "asia",
+      "region": "southeast_asia",
+      "neighbors": [
+        {
+          "code": "IDN",
+          "name": "Indonésia e Timor-Leste",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SGP",
+          "name": "Singapura",
+          "type": "marítima",
+          "route": "Estreito de Johor"
+        },
+        {
+          "code": "SUM",
+          "name": "Sumatra",
+          "type": "marítima",
+          "route": "Estreito de Malaca"
+        },
+        {
+          "code": "THA",
+          "name": "Tailândia",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 64,
+      "code": "SGP",
+      "name": "Singapura",
+      "continent": "asia",
+      "region": "southeast_asia",
+      "neighbors": [
+        {
+          "code": "MYB",
+          "name": "Malásia e Brunei",
+          "type": "marítima",
+          "route": "Estreito de Johor"
+        },
+        {
+          "code": "SUM",
+          "name": "Sumatra",
+          "type": "marítima",
+          "route": "Estreito de Singapura"
+        }
+      ]
+    },
+    {
+      "number": 65,
+      "code": "IDN",
+      "name": "Indonésia e Timor-Leste",
+      "continent": "asia",
+      "region": "southeast_asia",
+      "neighbors": [
+        {
+          "code": "AUS",
+          "name": "Austrália",
+          "type": "marítima",
+          "route": "Mar de Timor"
+        },
+        {
+          "code": "PHL",
+          "name": "Filipinas",
+          "type": "marítima",
+          "route": "Mar de Celebes"
+        },
+        {
+          "code": "MYB",
+          "name": "Malásia e Brunei",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "PNG",
+          "name": "Papua-Nova Guiné",
+          "type": "terrestre",
+          "route": null
+        },
+        {
+          "code": "SUM",
+          "name": "Sumatra",
+          "type": "marítima",
+          "route": "Estreito de Sunda"
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "code": "PHL",
+      "name": "Filipinas",
+      "continent": "asia",
+      "region": "southeast_asia",
+      "neighbors": [
+        {
+          "code": "CHN",
+          "name": "China e Taiwan",
+          "type": "marítima",
+          "route": "Mar das Filipinas"
+        },
+        {
+          "code": "IDN",
+          "name": "Indonésia e Timor-Leste",
+          "type": "marítima",
+          "route": "Mar de Celebes"
+        },
+        {
+          "code": "JPN",
+          "name": "Japão",
+          "type": "marítima",
+          "route": "Pacífico Ocidental"
+        }
+      ]
+    },
+    {
+      "number": 67,
+      "code": "AUS",
+      "name": "Austrália",
+      "continent": "oceania",
+      "region": "oceania",
+      "neighbors": [
+        {
+          "code": "IDN",
+          "name": "Indonésia e Timor-Leste",
+          "type": "marítima",
+          "route": "Mar de Timor"
+        },
+        {
+          "code": "NZL",
+          "name": "Nova Zelândia",
+          "type": "marítima",
+          "route": "Mar da Tasmânia"
+        },
+        {
+          "code": "PNG",
+          "name": "Papua-Nova Guiné",
+          "type": "marítima",
+          "route": "Estreito de Torres"
+        }
+      ]
+    },
+    {
+      "number": 68,
+      "code": "SUM",
+      "name": "Sumatra",
+      "continent": "oceania",
+      "region": "oceania",
+      "neighbors": [
+        {
+          "code": "IDN",
+          "name": "Indonésia e Timor-Leste",
+          "type": "marítima",
+          "route": "Estreito de Sunda"
+        },
+        {
+          "code": "MYB",
+          "name": "Malásia e Brunei",
+          "type": "marítima",
+          "route": "Estreito de Malaca"
+        },
+        {
+          "code": "SGP",
+          "name": "Singapura",
+          "type": "marítima",
+          "route": "Estreito de Singapura"
+        }
+      ]
+    },
+    {
+      "number": 69,
+      "code": "PNG",
+      "name": "Papua-Nova Guiné",
+      "continent": "oceania",
+      "region": "oceania",
+      "neighbors": [
+        {
+          "code": "AUS",
+          "name": "Austrália",
+          "type": "marítima",
+          "route": "Estreito de Torres"
+        },
+        {
+          "code": "SLB",
+          "name": "Ilhas Salomão e Pacífico",
+          "type": "marítima",
+          "route": "Mar de Salomão"
+        },
+        {
+          "code": "IDN",
+          "name": "Indonésia e Timor-Leste",
+          "type": "terrestre",
+          "route": null
+        }
+      ]
+    },
+    {
+      "number": 70,
+      "code": "SLB",
+      "name": "Ilhas Salomão e Pacífico",
+      "continent": "oceania",
+      "region": "oceania",
+      "neighbors": [
+        {
+          "code": "NZL",
+          "name": "Nova Zelândia",
+          "type": "marítima",
+          "route": "Pacífico Sul"
+        },
+        {
+          "code": "PNG",
+          "name": "Papua-Nova Guiné",
+          "type": "marítima",
+          "route": "Mar de Salomão"
+        }
+      ]
+    },
+    {
+      "number": 71,
+      "code": "NZL",
+      "name": "Nova Zelândia",
+      "continent": "oceania",
+      "region": "oceania",
+      "neighbors": [
+        {
+          "code": "AUS",
+          "name": "Austrália",
+          "type": "marítima",
+          "route": "Mar da Tasmânia"
+        },
+        {
+          "code": "SLB",
+          "name": "Ilhas Salomão e Pacífico",
+          "type": "marítima",
+          "route": "Pacífico Sul"
+        },
+        {
+          "code": "ANT-C",
+          "name": "Setor Antártico C",
+          "type": "marítima",
+          "route": "Rota Polar da Oceania"
+        }
+      ]
+    },
+    {
+      "number": 72,
+      "code": "ANT-A",
+      "name": "Setor Antártico A",
+      "continent": "antarctica",
+      "region": "antarctica",
+      "neighbors": [
+        {
+          "code": "CHL",
+          "name": "Chile",
+          "type": "marítima",
+          "route": "Rota Polar Sul-Americana"
+        },
+        {
+          "code": "ANT-B",
+          "name": "Setor Antártico B",
+          "type": "marítima",
+          "route": "Passagem Polar"
+        },
+        {
+          "code": "ANT-C",
+          "name": "Setor Antártico C",
+          "type": "marítima",
+          "route": "Passagem Polar"
+        }
+      ]
+    },
+    {
+      "number": 73,
+      "code": "ANT-B",
+      "name": "Setor Antártico B",
+      "continent": "antarctica",
+      "region": "antarctica",
+      "neighbors": [
+        {
+          "code": "ANT-A",
+          "name": "Setor Antártico A",
+          "type": "marítima",
+          "route": "Passagem Polar"
+        },
+        {
+          "code": "ANT-C",
+          "name": "Setor Antártico C",
+          "type": "marítima",
+          "route": "Passagem Polar"
+        },
+        {
+          "code": "SAFR",
+          "name": "África Austral",
+          "type": "marítima",
+          "route": "Rota Polar Africana"
+        }
+      ]
+    },
+    {
+      "number": 74,
+      "code": "ANT-C",
+      "name": "Setor Antártico C",
+      "continent": "antarctica",
+      "region": "antarctica",
+      "neighbors": [
+        {
+          "code": "NZL",
+          "name": "Nova Zelândia",
+          "type": "marítima",
+          "route": "Rota Polar da Oceania"
+        },
+        {
+          "code": "ANT-A",
+          "name": "Setor Antártico A",
+          "type": "marítima",
+          "route": "Passagem Polar"
+        },
+        {
+          "code": "ANT-B",
+          "name": "Setor Antártico B",
+          "type": "marítima",
+          "route": "Passagem Polar"
+        }
+      ]
+    }
+  ],
+  "sea_routes": [
+    {
+      "from": "ANT",
+      "from_name": "Hispaniola e Antilhas",
+      "to": "CUBN",
+      "to_name": "Cuba e Bahamas",
+      "name": "Caribe Norte"
+    },
+    {
+      "from": "ANT",
+      "from_name": "Hispaniola e Antilhas",
+      "to": "JAM",
+      "to_name": "Jamaica",
+      "name": "Caribe"
+    },
+    {
+      "from": "ANT",
+      "from_name": "Hispaniola e Antilhas",
+      "to": "VEN",
+      "to_name": "Venezuela e Guianas",
+      "name": "Caribe Sul"
+    },
+    {
+      "from": "ANT-A",
+      "from_name": "Setor Antártico A",
+      "to": "ANT-B",
+      "to_name": "Setor Antártico B",
+      "name": "Passagem Polar"
+    },
+    {
+      "from": "ANT-A",
+      "from_name": "Setor Antártico A",
+      "to": "ANT-C",
+      "to_name": "Setor Antártico C",
+      "name": "Passagem Polar"
+    },
+    {
+      "from": "ANT-A",
+      "from_name": "Setor Antártico A",
+      "to": "CHL",
+      "to_name": "Chile",
+      "name": "Rota Polar Sul-Americana"
+    },
+    {
+      "from": "ANT-B",
+      "from_name": "Setor Antártico B",
+      "to": "ANT-C",
+      "to_name": "Setor Antártico C",
+      "name": "Passagem Polar"
+    },
+    {
+      "from": "ANT-B",
+      "from_name": "Setor Antártico B",
+      "to": "SAFR",
+      "to_name": "África Austral",
+      "name": "Rota Polar Africana"
+    },
+    {
+      "from": "ANT-C",
+      "from_name": "Setor Antártico C",
+      "to": "NZL",
+      "to_name": "Nova Zelândia",
+      "name": "Rota Polar da Oceania"
+    },
+    {
+      "from": "ARG",
+      "from_name": "Argentina",
+      "to": "FLK",
+      "to_name": "Ilhas Malvinas",
+      "name": "Atlântico Sul"
+    },
+    {
+      "from": "AUS",
+      "from_name": "Austrália",
+      "to": "IDN",
+      "to_name": "Indonésia e Timor-Leste",
+      "name": "Mar de Timor"
+    },
+    {
+      "from": "AUS",
+      "from_name": "Austrália",
+      "to": "NZL",
+      "to_name": "Nova Zelândia",
+      "name": "Mar da Tasmânia"
+    },
+    {
+      "from": "AUS",
+      "from_name": "Austrália",
+      "to": "PNG",
+      "to_name": "Papua-Nova Guiné",
+      "name": "Estreito de Torres"
+    },
+    {
+      "from": "BRA",
+      "from_name": "Brasil e Paraguai",
+      "to": "WAF",
+      "to_name": "África Ocidental",
+      "name": "Ponte Brasil–África"
+    },
+    {
+      "from": "BRI",
+      "from_name": "Ilhas Britânicas",
+      "to": "FRA",
+      "to_name": "França e Itália",
+      "name": "Canal da Mancha"
+    },
+    {
+      "from": "BRI",
+      "from_name": "Ilhas Britânicas",
+      "to": "ISL",
+      "to_name": "Islândia",
+      "name": "Atlântico Norte"
+    },
+    {
+      "from": "CHN",
+      "from_name": "China e Taiwan",
+      "to": "PHL",
+      "to_name": "Filipinas",
+      "name": "Mar das Filipinas"
+    },
+    {
+      "from": "CUBN",
+      "from_name": "Cuba e Bahamas",
+      "to": "JAM",
+      "to_name": "Jamaica",
+      "name": "Caribe"
+    },
+    {
+      "from": "CUBN",
+      "from_name": "Cuba e Bahamas",
+      "to": "MEX",
+      "to_name": "México",
+      "name": "Golfo do México"
+    },
+    {
+      "from": "FRA",
+      "from_name": "França e Itália",
+      "to": "MAG-C",
+      "to_name": "Magrebe Central",
+      "name": "Mediterrâneo Central"
+    },
+    {
+      "from": "GRL",
+      "from_name": "Groenlândia",
+      "to": "ISL",
+      "to_name": "Islândia",
+      "name": "Atlântico Norte"
+    },
+    {
+      "from": "GRL",
+      "from_name": "Groenlândia",
+      "to": "USA-E",
+      "to_name": "Estados Unidos Leste",
+      "name": "Atlântico Norte"
+    },
+    {
+      "from": "IBE",
+      "from_name": "Península Ibérica",
+      "to": "MAG-W",
+      "to_name": "Magrebe Ocidental",
+      "name": "Estreito de Gibraltar"
+    },
+    {
+      "from": "IDN",
+      "from_name": "Indonésia e Timor-Leste",
+      "to": "PHL",
+      "to_name": "Filipinas",
+      "name": "Mar de Celebes"
+    },
+    {
+      "from": "IDN",
+      "from_name": "Indonésia e Timor-Leste",
+      "to": "SUM",
+      "to_name": "Sumatra",
+      "name": "Estreito de Sunda"
+    },
+    {
+      "from": "JPN",
+      "from_name": "Japão",
+      "to": "KOR",
+      "to_name": "Coreias",
+      "name": "Mar do Japão"
+    },
+    {
+      "from": "JPN",
+      "from_name": "Japão",
+      "to": "PHL",
+      "to_name": "Filipinas",
+      "name": "Pacífico Ocidental"
+    },
+    {
+      "from": "JPN",
+      "from_name": "Japão",
+      "to": "RUS-E",
+      "to_name": "Extremo Oriente Russo",
+      "name": "Mar de Okhotsk"
+    },
+    {
+      "from": "MDG",
+      "from_name": "Madagascar",
+      "to": "SAFR",
+      "to_name": "África Austral",
+      "name": "Canal de Moçambique"
+    },
+    {
+      "from": "MYB",
+      "from_name": "Malásia e Brunei",
+      "to": "SGP",
+      "to_name": "Singapura",
+      "name": "Estreito de Johor"
+    },
+    {
+      "from": "MYB",
+      "from_name": "Malásia e Brunei",
+      "to": "SUM",
+      "to_name": "Sumatra",
+      "name": "Estreito de Malaca"
+    },
+    {
+      "from": "NZL",
+      "from_name": "Nova Zelândia",
+      "to": "SLB",
+      "to_name": "Ilhas Salomão e Pacífico",
+      "name": "Pacífico Sul"
+    },
+    {
+      "from": "PNG",
+      "from_name": "Papua-Nova Guiné",
+      "to": "SLB",
+      "to_name": "Ilhas Salomão e Pacífico",
+      "name": "Mar de Salomão"
+    },
+    {
+      "from": "RUS-E",
+      "from_name": "Extremo Oriente Russo",
+      "to": "USA-AK",
+      "to_name": "Alasca",
+      "name": "Estreito de Bering"
+    },
+    {
+      "from": "SGP",
+      "from_name": "Singapura",
+      "to": "SUM",
+      "to_name": "Sumatra",
+      "name": "Estreito de Singapura"
+    }
+  ]
+}

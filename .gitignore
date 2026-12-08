@@ -1,0 +1,36 @@
+node_modules/
+.next/
+.turbo/
+dist/
+*.tsbuildinfo
+storybook-static/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Material de referência visual fornecido pelo usuário (capturas de tela do jogo "WAR Grow",
+# usadas só como inspiração de ritmo/UX para o Claude e o Codex — nunca copiadas como assets do
+# produto, ver regra em CLAUDE.md/DECISIONS.md). Mantido fora do controle de versão de propósito:
+# são imagens de um jogo de terceiros, não precisam (e não devem) entrar no histórico do git.
+entrega-video-war/
+# Prints de referência de UI do mesmo jogo de terceiros: ficam só na máquina de quem tem o material.
+references/
+
+# Dados temporários de handoff entre match-fase5-server-restart-setup.spec.ts e
+# match-fase5-server-restart-verify.spec.ts (estado da partida salvo em disco só para o teste de
+# reinício real do servidor ler depois) — nunca precisa entrar no controle de versão.
+.fase5-restart-data/
+# Mesmo padrão, para o gate de reinício específico da Fase 6 (cartas).
+.fase6-restart-data/
+# Mesmo padrão, para o gate de reinício específico da Fase 7 (objetivos e vitória).
+.fase7-restart-data/
+
+
+# Configuração local do Claude Code (permissões e travas desta máquina).
+.claude/

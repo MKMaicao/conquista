@@ -1,0 +1,20 @@
+node_modules
+.next
+.turbo
+dist
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+
+# Gerado pelo drizzle-kit; não reformatar (mantém o journal de migrações estável).
+packages/db/drizzle
+
+# Fora do escopo do backend (Claude não formata silenciosamente):
+apps/web
+packages/ui
+docs/design
+docs/requirements
+content
+references
+AGENTS.md

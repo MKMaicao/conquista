@@ -1,0 +1,135 @@
+/* Iteração 8.2 — doca de combate: UMA peça fixa embaixo do mapa que troca de conteúdo no lugar.
+   Ordem → rolagem → baixas → avanço. O botão principal ocupa sempre a mesma ponta direita
+   (mesma largura e altura em todos os estados), então "Atacar novamente" e "Confirmar avanço"
+   aparecem exatamente onde estava "Atacar". Cores dos dois jogadores só em losangos pequenos
+   ao lado dos nomes, ligando o texto aos territórios. */
+
+.combat-dock { --dock-height: 56px; --dock-primary: 184px; position: absolute; z-index: var(--cq-z-map-overlay); left: 50%; bottom: 14px; transform: translateX(-50%); width: min(820px, calc(100% - 28px)); min-height: var(--dock-height); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; padding: 0; border: 0; background: var(--cq-board-plate-solid); clip-path: var(--cq-cut-shape); animation: cq-dock-in 160ms ease-out; }
+.combat-dock:has(.dice-popover) { clip-path: none; }
+.combat-dock__body { min-width: 0; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 18px; }
+.combat-dock__actions { display: flex; align-items: stretch; }
+.combat-dock__actions > .cq-button { min-height: var(--dock-height); clip-path: none; }
+.combat-dock__primary.cq-button { min-width: var(--dock-primary); padding-inline: 18px; font-size: var(--cq-text-md); }
+.combat-dock__primary.is-pending { cursor: progress; color: var(--cq-signal-ink); background: color-mix(in srgb, var(--cq-signal), var(--cq-board-plate-solid) 30%); }
+.combat-dock__secondary.cq-button { min-width: 104px; border: 0; color: var(--cq-board-ink-muted); background: transparent; box-shadow: inset 1px 0 0 var(--cq-board-frame-line); }
+.combat-dock__secondary.cq-button:hover:not(:disabled) { color: var(--cq-bone); background: var(--cq-board-plate-raised); }
+.combat-dock__note { margin: 0; display: flex; align-items: center; max-width: 170px; padding: 0 14px; color: var(--cq-board-ink-muted); font: 500 var(--cq-text-xs)/1.3 var(--cq-font-body); }
+
+/* Losango de cor: liga o nome ao território no mapa */
+.combat-dock .is-origin > i, .combat-dock [data-side="attacker"] > i, .conquest-move__summary strong > i { --mark: var(--attacker-color); }
+.combat-dock .is-target > i, .combat-dock [data-side="defender"] > i { --mark: var(--defender-color); }
+.combat-dock i { width: 9px; height: 9px; flex: none; background: var(--mark, var(--cq-signal)); transform: rotate(45deg); }
+
+/* Ordem: África Central 14 ➝ Angola 6 */
+.combat-dock__route { min-width: 0; margin: 0; display: flex; align-items: center; gap: 12px; }
+.combat-dock__route > span { min-width: 0; display: flex; align-items: center; gap: 8px; overflow: hidden; color: var(--cq-bone); font: 700 18px/1 var(--cq-font-ui); letter-spacing: .02em; white-space: nowrap; }
+.combat-dock__route small { color: var(--cq-board-ink-muted); font: var(--cq-type-number); font-size: 17px; font-variant-numeric: tabular-nums; }
+.combat-dock__arrow { width: 40px; height: 15px; flex: none; fill: none; stroke: var(--cq-board-attack); stroke-width: 1.8; }
+.combat-dock__arrow path:last-child { fill: var(--cq-board-attack); stroke: none; }
+
+/* Rolagem: um dado pequeno dentro do próprio botão, à direita do confronto */
+.combat-dock__die { display: inline-grid; margin-right: 8px; }
+.combat-dock__die .battle-die { width: 22px; height: 22px; flex-basis: 22px; border-width: 1.5px; }
+
+/* Baixas: África Central −2 · Angola −1 */
+.combat-dock__losses { min-width: 0; display: flex; align-items: center; gap: 12px; }
+.attack-result-card__loss { min-width: 0; margin: 0; display: flex; align-items: center; gap: 8px; }
+.attack-result-card__loss span { overflow: hidden; color: var(--cq-bone); font: 700 18px/1 var(--cq-font-ui); letter-spacing: .02em; text-overflow: ellipsis; white-space: nowrap; }
+.attack-result-card__loss strong { color: var(--cq-bone); font: var(--cq-type-number); font-size: 24px; font-variant-numeric: tabular-nums; }
+.attack-result-card__loss[data-side="attacker"] strong { color: color-mix(in srgb, var(--attacker-color), white 25%); }
+.attack-result-card__loss[data-side="defender"] strong { color: color-mix(in srgb, var(--defender-color), white 25%); }
+.combat-dock__dot { color: var(--cq-board-ink-dim); font: 800 20px/1 var(--cq-font-ui); }
+.dice-disclosure { position: static; margin-left: 4px; }
+.dice-disclosure > button { padding: 2px 0; border: 0; color: var(--cq-board-ink-muted); background: none; font: 600 var(--cq-text-sm)/1 var(--cq-font-ui); letter-spacing: .02em; text-decoration: underline; text-decoration-color: var(--cq-board-ink-dim); text-underline-offset: 4px; white-space: nowrap; cursor: pointer; }
+.dice-disclosure > button:hover, .dice-disclosure > button:focus-visible { color: var(--cq-bone); text-decoration-color: var(--cq-signal); }
+.dice-popover { position: absolute; z-index: 2; left: 0; bottom: calc(100% + 8px); width: min(340px, calc(100% + 120px)); display: grid; gap: 10px; padding: 12px; border: 0; background: var(--cq-board-plate-raised); clip-path: var(--cq-cut-shape); }
+.dice-popover__sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dice-popover__sides > div { display: grid; gap: 8px; }
+.dice-popover__sides > div:last-child { justify-items: end; text-align: right; }
+.dice-popover__sides strong { overflow: hidden; font: 700 var(--cq-text-sm)/1 var(--cq-font-ui); letter-spacing: .04em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.dice-popover__sides > div > div { display: flex; gap: 6px; }
+.dice-popover .battle-die { width: 36px; height: 36px; flex-basis: 36px; }
+.dice-popover__comparisons { display: grid; gap: 4px; padding-top: 8px; border-top: 1px solid var(--cq-board-frame-line); }
+.dice-popover__comparisons p { margin: 0; display: flex; justify-content: space-between; gap: 10px; color: var(--cq-board-ink-muted); font: 500 var(--cq-text-xs)/1.3 var(--cq-font-body); }
+.dice-popover__comparisons span { color: var(--cq-bone); font: 800 var(--cq-text-sm)/1.3 var(--cq-font-display); font-variant-numeric: tabular-nums; }
+
+/* Avanço: "Angola conquistada. Quantas tropas avançam?" + seletor, Confirmar avanço na ponta */
+.conquest-move__summary { display: grid; align-content: center; gap: 5px; }
+.conquest-move__summary strong { min-width: 0; display: flex; align-items: center; gap: 8px; overflow: hidden; color: var(--cq-bone); font: 700 18px/1.1 var(--cq-font-ui); letter-spacing: .01em; text-overflow: ellipsis; white-space: nowrap; }
+.conquest-move__summary p { min-width: 0; margin: 0 0 0 17px; overflow: hidden; color: var(--cq-board-ink-muted); font: 500 var(--cq-text-sm)/1.2 var(--cq-font-body); text-overflow: ellipsis; white-space: nowrap; }
+.conquest-move__summary b { color: var(--cq-bone); font: 800 var(--cq-text-md)/1 var(--cq-font-display); font-variant-numeric: tabular-nums; }
+.conquest-move .troop-stepper { gap: 0; align-items: stretch; }
+.conquest-move .troop-stepper:focus-visible { outline-offset: -2px; }
+.conquest-move .troop-stepper > button:not(.cq-button) { min-width: 40px; min-height: var(--dock-height); border: 0; background: transparent; box-shadow: inset 1px 0 0 var(--cq-board-frame-line); }
+.conquest-move .troop-stepper > button:not(.cq-button):hover:not(:disabled) { background: var(--cq-board-plate-raised); }
+.conquest-move .troop-stepper__value { min-width: 54px; align-content: center; }
+.conquest-move .troop-stepper__value output { min-width: 54px; min-height: 34px; border: 0; background: var(--cq-board-ocean); box-shadow: inset 0 -2px 0 var(--cq-signal); font: var(--cq-type-number); font-size: 22px; }
+.conquest-move .troop-stepper__value small { display: none; }
+.conquest-move .troop-stepper .troop-stepper__max { padding: 0 10px; font-size: var(--cq-text-sm); }
+.conquest-move .troop-stepper .cq-button { min-width: var(--dock-primary); min-height: var(--dock-height); clip-path: none; }
+
+@keyframes cq-dock-in { from { opacity: 0; } }
+
+/* Resumo de novos exércitos no início do turno */
+.reinforcement-summary { position: fixed; z-index: var(--cq-z-float); left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(320px, calc(100% - 28px)); display: grid; justify-items: center; gap: 8px; padding: 22px 22px 18px; border: 0; background: var(--cq-board-plate-solid); box-shadow: inset 0 3px 0 var(--cq-signal); clip-path: var(--cq-cut-shape); text-align: center; animation: cq-panel-in var(--cq-dur-panel) ease-out; }
+.reinforcement-summary > button:first-child { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; color: var(--cq-board-ink-muted); background: transparent; font-size: 18px; cursor: pointer; }
+.reinforcement-summary > button:first-child:hover { color: var(--cq-bone); }
+.reinforcement-summary > span { color: var(--cq-signal); font: 800 var(--cq-text-sm)/1 var(--cq-font-display); letter-spacing: .12em; text-transform: uppercase; }
+.reinforcement-summary strong { font: 900 56px/.9 var(--cq-font-display); font-variant-numeric: tabular-nums; }
+.reinforcement-summary small { margin-left: 4px; color: var(--cq-board-ink-muted); font: 600 var(--cq-text-sm)/1 var(--cq-font-body); vertical-align: middle; }
+.reinforcement-summary p { margin: 0; color: var(--cq-board-ink-muted); font: 400 var(--cq-text-sm)/1.4 var(--cq-font-body); }
+.reinforcement-summary div { width: 100%; display: grid; gap: 4px; padding-top: 8px; border-top: 1px solid var(--cq-board-frame-line); }
+.reinforcement-summary div strong { font-size: 34px; }
+.reinforcement-summary .cq-button { min-width: 140px; margin-top: 6px; }
+
+@keyframes cq-panel-in { from { opacity: 0; translate: 0 10px; } }
+
+/* Iteração 8.3 — faixa de resultado: a mesma ordem da seleção, com as baixas ao lado dos nomes. */
+.combat-dock__route.is-result strong { margin-left: 2px; color: color-mix(in srgb, var(--cq-board-attack), white 18%); font: var(--cq-type-number); font-size: 22px; font-variant-numeric: tabular-nums; }
+.combat-dock__route.is-result strong.is-zero { color: var(--cq-board-ink-dim); }
+.dice-disclosure { margin-left: auto; }
+.dice-disclosure > button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; text-decoration: none; }
+.dice-disclosure > button .battle-die { width: 24px; height: 24px; flex-basis: 24px; border-width: 1.5px; transition: transform 120ms ease-out; }
+.dice-disclosure > button:hover .battle-die, .dice-disclosure > button:focus-visible .battle-die { transform: rotate(-8deg) scale(1.08); }
+.dice-disclosure > button:active .battle-die { transform: scale(.94); }
+.dice-disclosure > button:focus-visible { outline: 2px solid var(--cq-signal); outline-offset: 2px; transition: none; }
+.dice-popover { left: auto; right: 0; width: min(340px, calc(100% + 120px)); }
+.dice-popover__sides strong { letter-spacing: 0; text-transform: none; }
+
+/* Iteração 8.3 — impacto no tabuleiro (ver combat-fx.tsx para a coreografia). */
+.combat-fx, .combat-fx * { pointer-events: none; }
+.combat-fx__impact circle { transform-box: fill-box; transform-origin: center; }
+.combat-fx__glow { fill: var(--cq-fx-hot); opacity: 0; filter: blur(6px); animation: cq-fx-glow 420ms ease-out both; }
+.combat-fx__flash { fill: var(--cq-fx-flash); opacity: 0; animation: cq-fx-flash 240ms cubic-bezier(.2, .8, .3, 1) both; }
+.combat-fx__wave { fill: none; stroke: var(--cq-board-attack); stroke-width: 3; opacity: 0; animation: cq-fx-wave 480ms cubic-bezier(.15, .7, .3, 1) both; }
+.combat-fx__smoke { fill: var(--cq-fx-smoke); opacity: 0; filter: blur(3px); animation: cq-fx-smoke 1400ms cubic-bezier(.25, .6, .35, 1) both; }
+.combat-fx__spark { stroke: var(--cq-fx-ember); stroke-width: 2.6; stroke-linecap: round; opacity: 0; animation: cq-fx-spark 540ms cubic-bezier(.08, .75, .3, 1) both; }
+.combat-fx__spark:nth-child(3n) { stroke: var(--cq-fx-hot); stroke-width: 1.8; }
+.combat-fx__spark:nth-child(4n) { stroke: var(--cq-fx-flash); stroke-width: 1.6; }
+.combat-fx__claim { fill: none; stroke: var(--conqueror); stroke-width: 3.5; opacity: 0; transform-box: fill-box; transform-origin: center; animation: cq-fx-claim 640ms cubic-bezier(.2, .75, .3, 1) 240ms both; }
+
+.combat-fx__loss path { fill: var(--cq-board-attack); }
+.combat-fx__loss text { fill: var(--cq-bone); font: var(--cq-type-number); font-size: 17px; font-variant-numeric: tabular-nums; }
+.combat-fx__loss-pop { transform-box: fill-box; transform-origin: 0 100%; animation: cq-fx-loss 320ms cubic-bezier(.3, 1.5, .5, 1) 150ms both; }
+
+@keyframes cq-fx-flash { 0% { opacity: 1; transform: scale(.3); } 55% { opacity: .95; } 100% { opacity: 0; transform: scale(1.45); } }
+@keyframes cq-fx-glow { 0% { opacity: .85; transform: scale(.5); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes cq-fx-wave { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.8); } }
+@keyframes cq-fx-spark { 0% { opacity: 1; transform: translate(0, 0); } 65% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes cq-fx-smoke { 0% { opacity: 0; transform: translate(0, 0) scale(.35); } 22% { opacity: .78; } 100% { opacity: 0; transform: translate(var(--drift), var(--rise)) scale(2); } }
+@keyframes cq-fx-claim { 0% { opacity: 1; transform: scale(.5); } 100% { opacity: 0; transform: scale(3); } }
+@keyframes cq-fx-loss { 0% { opacity: 0; transform: scale(.4) translateY(6px); } 100% { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .combat-dock { grid-template-columns: 1fr; width: calc(100% - 24px); }
+  .combat-dock__body { padding: 10px 14px; flex-wrap: wrap; }
+  .combat-dock__actions { justify-content: flex-end; }
+  .combat-dock__primary.cq-button { flex: 1; }
+  .conquest-move .troop-stepper { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .combat-dock, .reinforcement-summary { animation: none; }
+  .combat-fx__flash, .combat-fx__glow, .combat-fx__wave, .combat-fx__spark, .combat-fx__smoke, .combat-fx__claim { display: none; }
+  .combat-fx__loss-pop { animation: none; }
+  .dice-disclosure > button .battle-die { transition: none; }
+}

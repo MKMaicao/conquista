@@ -1,0 +1,105 @@
+/* Mapa como tabuleiro impresso (adendo + Iteração 8.1): oceano azul-marinho com grade
+   cartográfica própria, territórios chapados com fronteira interna fina e costa mais forte, número
+   de tropas direto no país, rotas pontilhadas secundárias e legendas de bônus impressas no mar.
+   Estados de seleção numa camada de contornos POR CIMA de todos os territórios
+   (.territory-outlines), para que o vizinho desenhado depois não cubra metade do traço. */
+
+.world-map { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; background: var(--cq-board-ocean); }
+.world-map:active { cursor: grabbing; }
+
+/* Oceano: fundo escuro, esfera um tom acima, grade de 15° e paralelos notáveis quase invisíveis. */
+.map-ocean { fill: var(--cq-board-ocean); pointer-events: none; }
+.map-sphere { pointer-events: none; }
+.map-ocean__light { stop-color: var(--cq-board-ocean-light); }
+.map-ocean__base { stop-color: var(--cq-board-ocean); }
+.map-cartography { pointer-events: none; }
+.map-cartography path { fill: none; vector-effect: non-scaling-stroke; }
+.map-graticule { stroke: var(--cq-board-grid); stroke-width: 1; }
+.map-parallel { stroke: var(--cq-board-grid-strong); stroke-width: 1; stroke-dasharray: 1 5; stroke-linecap: round; }
+.map-parallel.is-equator { stroke-dasharray: 10 4 2 4; }
+.map-sphere-edge { stroke: var(--cq-board-grid-strong); stroke-width: 1.5; }
+
+/* Costa: o contorno de cada país desenhado por baixo, mais grosso; a metade externa vira uma
+   fronteira de costa ligeiramente mais forte que as fronteiras internas. */
+.map-coast { pointer-events: none; }
+.map-coast path { fill: var(--cq-board-coast); stroke: var(--cq-board-coast); stroke-width: 4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+/* Territórios: peça de tabuleiro, cor sólida, fronteira interna fina e consistente. */
+.map-territory { fill: var(--territory-color); stroke: var(--cq-board-border); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .35s ease, filter .12s ease; }
+.map-territory:hover, .map-territory:focus-visible { filter: brightness(1.07) saturate(1.04); outline: none; }
+.map-territory:focus-visible { stroke: var(--cq-signal); stroke-width: 2; }
+.map-territory.is-unowned { fill: var(--cq-board-unowned); }
+/* Inválido fica como está: o mapa não escurece para destacar dois países. */
+.map-territory.is-neutral { cursor: default; }
+.map-territory.is-neutral:hover { filter: none; }
+.map-territory.is-loss-pulse { animation: territory-loss-pulse .65s ease-out; }
+@keyframes territory-loss-pulse { 40% { filter: brightness(.6); } }
+
+/* Contornos de estado (acima de todos os territórios) */
+.territory-outlines path { fill: none; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/* Origem: contorno duplo fino na cor do jogador (faixa clara cortada por uma linha escura). */
+.territory-outlines .is-selected-halo { stroke: color-mix(in srgb, var(--owner-color), white 42%); stroke-width: 6; }
+.territory-outlines .is-selected { stroke: var(--cq-board-coast); stroke-width: 2; }
+.territory-outlines .is-selected-group { animation: territory-select-in .32s ease-out; }
+@keyframes territory-select-in { from { opacity: 0; } }
+/* Destino válido: realce interno que pulsa devagar; sem tracejado branco. */
+.territory-outlines .is-valid-target { fill: #fff; fill-opacity: .1; stroke: rgba(255, 255, 255, .35); stroke-width: 1; animation: territory-valid-pulse 1.6s ease-in-out infinite; }
+@keyframes territory-valid-pulse { 50% { fill-opacity: .02; } }
+/* Alvo inimigo: contorno vermelho controlado. Remanejamento: amarelo de sinal. */
+.territory-outlines .is-target { stroke: var(--cq-board-attack); stroke-width: 3; }
+.territory-outlines .is-redeploy-target { stroke: var(--cq-signal); stroke-width: 3; }
+
+/* Rotas marítimas: pontilhado secundário; as da origem selecionada acendem. */
+.sea-routes { pointer-events: none; }
+.sea-routes line { stroke: rgba(222, 230, 245, .55); stroke-width: 1.6; stroke-dasharray: 1.5 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sea-routes line.is-flagship { stroke: rgba(222, 230, 245, .7); stroke-width: 2; }
+.sea-routes .is-related line { stroke: var(--cq-board-route-active); stroke-width: 2.2; }
+
+/* Ligação origem → alvo do ataque (ou origem → destino do remanejamento) */
+.attack-link { pointer-events: none; }
+.attack-link line { stroke: var(--cq-board-attack); stroke-width: 2.5; stroke-dasharray: 8 5; stroke-linecap: round; vector-effect: non-scaling-stroke; animation: cq-link-flow .9s linear 2; }
+.attack-link.is-redeploy line { stroke: var(--cq-signal); }
+@keyframes cq-link-flow { to { stroke-dashoffset: -26; } }
+
+/* Tropas: um único sistema. Número direto no país, contorno escuro fino; ficha recortada só na
+   origem e no alvo. O círculo é só a pegada do marcador (posicionamento de rótulos), invisível. */
+.troop-markers circle { fill: none; stroke: none; }
+.troop-markers text { fill: var(--cq-board-number); stroke: var(--cq-board-number-stroke); stroke-width: 3.5px; stroke-linejoin: round; paint-order: stroke fill; font-family: var(--cq-font-display); font-weight: 800; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.troop-markers .is-light text { fill: var(--cq-board-number-dark); stroke: rgba(255, 249, 222, .85); stroke-width: 3px; }
+.troop-markers__token { fill: var(--cq-board-plate-solid); stroke: color-mix(in srgb, var(--owner-color), white 42%); stroke-width: 2; stroke-linejoin: miter; }
+.troop-markers .is-target .troop-markers__token { stroke: var(--cq-board-attack); }
+.troop-markers .is-selected text, .troop-markers .is-target text { fill: var(--cq-board-number); stroke: none; }
+
+/* Nomes: compactos, mais leves que o título; só a partir do zoom intermediário. */
+.territory-labels { pointer-events: none; }
+.territory-labels text { fill: rgba(244, 245, 247, .92); font-family: var(--cq-font-ui); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; paint-order: stroke; stroke: rgba(6, 10, 22, .9); stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 1; transition: opacity var(--territory-label-fade-duration, 180ms) ease; }
+
+/* Legendas de bônus: impressas no mar — traço na cor do continente, nome e valor; sem caixa. */
+.region-plates { pointer-events: none; }
+.region-plates .region-plates__accent { fill: var(--region-accent); }
+.region-plates text { paint-order: stroke; stroke: var(--cq-board-ocean); stroke-width: 3px; stroke-linejoin: round; }
+.region-plates .region-plates__name { fill: rgba(214, 222, 238, .78); font: 600 11.5px var(--cq-font-ui); letter-spacing: .1em; text-transform: uppercase; }
+.region-plates .region-plates__bonus { fill: var(--cq-bone); font: 800 15px var(--cq-font-display); letter-spacing: .02em; }
+
+/* Dados, trilha de conquista e movimento */
+.battle-die { --die-color: var(--cq-signal); position: relative; width: 44px; height: 44px; display: inline-grid; flex: 0 0 44px; border: 2px solid color-mix(in srgb, var(--die-color), white 18%); border-radius: 3px; background: color-mix(in srgb, var(--die-color), #070b18 62%); transition: filter .18s, transform .18s; }
+.battle-die svg { width: 100%; height: 100%; }
+.battle-die circle { fill: #fff; }
+.battle-die.is-winner { outline: 2px solid #fff; outline-offset: 1px; transform: translateY(-2px); }
+.battle-die.is-loser { filter: saturate(.35) brightness(.68); }
+.battle-die.is-rolling { animation: cq-die-roll .16s linear infinite; }
+.conquest-trail { pointer-events: none; }
+.conquest-trail line { stroke: var(--cq-signal); stroke-width: 4; stroke-dasharray: 10 8; vector-effect: non-scaling-stroke; animation: cq-trail .35s linear infinite; }
+.conquest-trail circle { fill: var(--cq-signal); vector-effect: non-scaling-stroke; }
+.troop-markers .is-moving text { animation: cq-marker-move .7s ease-in-out; }
+@keyframes cq-die-roll { 50% { transform: rotate(12deg) scale(.88); } }
+@keyframes cq-trail { to { stroke-dashoffset: -18; } }
+@keyframes cq-marker-move { 50% { fill: var(--cq-signal); } }
+@media (max-height: 800px) and (min-width: 901px) {
+  .battle-die { width: 38px; height: 38px; flex-basis: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-territory, .troop-markers text, .troop-markers circle { transition: none; }
+  .battle-die.is-rolling, .conquest-trail line, .troop-markers .is-moving text, .attack-link line, .territory-outlines .is-selected-group, .territory-outlines .is-valid-target { animation: none; }
+  .battle-die { transition: opacity .12s; }
+}

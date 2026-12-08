@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: conquista-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: conquista
+      POSTGRES_PASSWORD: conquista
+      POSTGRES_DB: conquista
+    ports:
+      - "5433:5432"
+    volumes:
+      - conquista_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U conquista -d conquista"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  conquista_postgres_data:
