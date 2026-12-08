@@ -1,5 +1,5 @@
 import fastifyCookie from "@fastify/cookie";
-import { SESSION_COOKIE_NAME } from "../session/cookie.js";
+import { SESSION_COOKIE_NAME, isSessionExpired } from "../session/cookie.js";
 import type { SessionStore } from "../session/session-store.js";
 
 export interface AuthenticatedSocketGuest {
@@ -30,7 +30,7 @@ export async function authenticateHandshake(
   }
 
   const session = await sessionStore.get(unsigned.value);
-  if (!session) {
+  if (!session || isSessionExpired(session.createdAt)) {
     return null;
   }
 

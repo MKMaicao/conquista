@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { DomainError } from "../rooms/errors.js";
-import { SESSION_COOKIE_NAME } from "./cookie.js";
+import { SESSION_COOKIE_NAME, isSessionExpired } from "./cookie.js";
 import type { SessionStore } from "./session-store.js";
 
 export interface AuthenticatedGuest {
@@ -32,7 +32,7 @@ export function createRequireGuestSession(sessionStore: SessionStore) {
     }
 
     const session = await sessionStore.get(unsigned.value);
-    if (!session) {
+    if (!session || isSessionExpired(session.createdAt)) {
       throw new DomainError("UNAUTHORIZED", "Sessão de convidado expirada");
     }
 

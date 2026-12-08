@@ -39,4 +39,12 @@ describe("loadEnv", () => {
   it("recusa WEB_APP_URL curinga (*): só aceita uma origem concreta", () => {
     expect(() => loadEnv({ ...BASE_ENV, WEB_APP_URL: "*" })).toThrow();
   });
+
+  it("recusa subir em produção com o COOKIE_SECRET de exemplo do .env.example", () => {
+    const COOKIE_SECRET = "replace-with-a-random-32-byte-secret-before-deploy";
+    expect(() => loadEnv({ ...BASE_ENV, NODE_ENV: "production", COOKIE_SECRET })).toThrow(
+      /COOKIE_SECRET/,
+    );
+    expect(() => loadEnv({ ...BASE_ENV, NODE_ENV: "development", COOKIE_SECRET })).not.toThrow();
+  });
 });

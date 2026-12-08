@@ -18,6 +18,13 @@ const EnvSchema = z
     // Iteração 3.3: DISABLE_RATE_LIMIT existe só para desenvolvimento/testes locais (evita
     // esbarrar em limites de taxa ao rodar o mesmo fluxo repetidamente do mesmo IP). Nunca
     // pode chegar habilitada em produção — o servidor deve recusar a inicialização.
+    if (env.NODE_ENV === "production" && env.COOKIE_SECRET.startsWith("replace-with")) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["COOKIE_SECRET"],
+        message: "COOKIE_SECRET ainda é o valor de exemplo do .env.example. Gere um segredo real.",
+      });
+    }
     if (env.NODE_ENV === "production" && env.DISABLE_RATE_LIMIT) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

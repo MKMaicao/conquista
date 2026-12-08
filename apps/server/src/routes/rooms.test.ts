@@ -181,4 +181,41 @@ describe("rotas de sala", () => {
     expect(inviteResponse.statusCode).toBe(200);
     expect(inviteResponse.json().inviteUrl).toContain(room.roomCode);
   });
+
+  it("não deixa quem está fora da sala ler o estado nem o link de convite", async () => {
+    const host = await createGuest(app, "Host");
+    const outsider = await createGuest(app, "Curioso");
+    const room = (
+      await app.inject({
+        method: "POST",
+        url: "/v1/rooms",
+        cookies: withCookie(host.cookie),
+        payload: { visibility: "PRIVATE", selectedMapId: "classic" },
+      })
+    ).json().room;
+
+    const getResponse = await app.inject({
+      method: "GET",
+      url: `/v1/rooms/${room.roomId}`,
+      cookies: withCookie(outsider.cookie),
+    });
+    expect(getResponse.statusCode).toBe(401);
+
+    const inviteResponse = await app.inject({
+      method: "POST",
+      url: `/v1/rooms/${room.roomId}/invite-link`,
+      cookies: withCookie(outsider.cookie),
+    });
+    expect(inviteResponse.statusCode).toBe(401);
+    expect(inviteResponse.body).not.toContain(room.roomCode);
+  });
+
+  it("recusa corpo de requisição grande demais", async () => {
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/guest-session",
+      payload: { nickname: "x".repeat(20_000), avatarId: "avatar-01" },
+    });
+    expect(response.statusCode).toBe(413);
+  });
 });

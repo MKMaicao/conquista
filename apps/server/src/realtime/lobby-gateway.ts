@@ -60,10 +60,47 @@ function extractActionId(rawPayload: unknown): string | undefined {
   return undefined;
 }
 
+const SOCKET_MAX_MESSAGE_BYTES = 16 * 1024;
+/** Balde de fichas por conexão: rajadas de até 60 eventos, recarga de 20 por segundo. Folgado
+ * para qualquer jogador humano (ou teste e2e), mas impede uma conexão de inundar o servidor —
+ * cada evento de jogo vira uma leitura/escrita no banco. */
+const SOCKET_EVENT_BURST = 60;
+const SOCKET_EVENTS_PER_SECOND = 20;
+
+export function createSocketEventBudget(
+  burst = SOCKET_EVENT_BURST,
+  perSecond = SOCKET_EVENTS_PER_SECOND,
+  now: () => number = Date.now,
+): () => boolean {
+  let tokens = burst;
+  let last = now();
+  return function take(): boolean {
+    const current = now();
+    tokens = Math.min(burst, tokens + ((current - last) / 1000) * perSecond);
+    last = current;
+    if (tokens < 1) return false;
+    tokens -= 1;
+    return true;
+  };
+}
+
 export function createLobbyGateway(httpServer: HttpServer, deps: LobbyGatewayDeps): SocketIOServer {
   const io = new SocketIOServer(httpServer, {
     path: "/socket.io",
-    ...(deps.corsOrigin ? { cors: { origin: deps.corsOrigin, credentials: true } } : {}),
+    // Toda mensagem do jogo cabe em poucas centenas de bytes; o padrão do Socket.IO é 1 MB.
+    maxHttpBufferSize: SOCKET_MAX_MESSAGE_BYTES,
+    ...(deps.corsOrigin
+      ? {
+          cors: { origin: deps.corsOrigin, credentials: true },
+          // O CORS acima não vale para o upgrade de WebSocket: sem isto, uma página de outro site
+          // poderia abrir o socket com o cookie do jogador. Clientes sem Origin (Node, testes)
+          // seguem passando e continuam precisando do cookie assinado.
+          allowRequest: (request, callback) => {
+            const origin = request.headers.origin;
+            callback(null, origin === undefined || origin === deps.corsOrigin);
+          },
+        }
+      : {}),
   });
   const membershipBySocketId = new Map<string, SocketMembership>();
   const matchMembershipBySocketId = new Map<string, MatchSocketMembership>();
@@ -147,6 +184,15 @@ export function createLobbyGateway(httpServer: HttpServer, deps: LobbyGatewayDep
     // Promise antes de chamar socket.on(...), um evento emitido pelo cliente logo após conectar
     // (ex.: lobby:join, disparado assim que o socket abre) chegaria antes do listener existir e
     // seria descartado silenciosamente pelo Socket.IO.
+    const takeEventToken = createSocketEventBudget();
+    socket.use((_packet, next) => {
+      if (takeEventToken()) return next();
+      next(new Error("RATE_LIMITED"));
+    });
+    socket.on("error", () => {
+      emitError(socket, new DomainError("RATE_LIMITED", "Muitas ações seguidas; aguarde um instante"));
+    });
+
     const guestPromise = authenticateHandshake(
       socket.handshake.headers.cookie,
       deps.cookieSecret,

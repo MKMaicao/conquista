@@ -14,6 +14,7 @@ const STATUS_BY_CODE: Record<LobbyErrorCode, number> = {
   GAME_ALREADY_STARTED: 409,
   INVALID_PAYLOAD: 400,
   UNAUTHORIZED: 401,
+  RATE_LIMITED: 429,
 };
 
 export class DomainError extends Error {

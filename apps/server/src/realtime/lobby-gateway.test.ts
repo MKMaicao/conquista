@@ -174,6 +174,26 @@ describe("lobby-gateway", () => {
     expect(state.roomId).toBe(roomId);
   });
 
+  it("recusa abrir o socket a partir de outro site, mesmo com cookie válido", async () => {
+    const { cookie } = await createGuest("Vitima");
+    const connectAs = (origin: string) => {
+      const socket = ioClient(baseUrl, {
+        path: "/socket.io",
+        extraHeaders: { Cookie: `${SESSION_COOKIE_NAME}=${cookie}`, Origin: origin },
+        transports: ["websocket"],
+        forceNew: true,
+      });
+      sockets.push(socket);
+      return new Promise<"conectou" | "recusado">((resolve) => {
+        socket.once("connect", () => resolve("conectou"));
+        socket.once("connect_error", () => resolve("recusado"));
+      });
+    };
+
+    expect(await connectAs("https://site-malicioso.example")).toBe("recusado");
+    expect(await connectAs("http://localhost:3000")).toBe("conectou");
+  });
+
   it("rejeita conexão sem cookie de sessão válido", async () => {
     const socket = ioClient(baseUrl, {
       path: "/socket.io",

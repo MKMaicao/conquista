@@ -78,9 +78,10 @@ export function roomRoutes(app: FastifyInstance, deps: RoomRouteDeps): void {
   );
 
   app.get("/v1/rooms/:roomId", { preHandler: requireGuestSession }, async (request) => {
-    requireSession(request.guestSession);
+    const guest = requireSession(request.guestSession);
     const params = GetRoomParamsSchema.parse(request.params);
     const room = await deps.roomService.getRoom(params.roomId);
+    deps.roomService.requireMember(room, guest.playerId);
     const response: GetRoomResponse = { room };
     return response;
   });
@@ -89,8 +90,9 @@ export function roomRoutes(app: FastifyInstance, deps: RoomRouteDeps): void {
     "/v1/rooms/:roomId/invite-link",
     { preHandler: requireGuestSession },
     async (request) => {
-      requireSession(request.guestSession);
+      const guest = requireSession(request.guestSession);
       const params = InviteLinkParamsSchema.parse(request.params);
+      deps.roomService.requireMember(await deps.roomService.getRoom(params.roomId), guest.playerId);
       const inviteUrl = await deps.roomService.buildInviteLink(params.roomId, deps.webAppUrl);
       const response: InviteLinkResponse = { inviteUrl };
       return response;

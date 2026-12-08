@@ -27,6 +27,7 @@ declare module "fastify" {
 export function buildApp(config: AppConfig): FastifyInstance {
   const app = Fastify({
     logger: { level: config.logLevel },
+    bodyLimit: 16 * 1024,
   });
 
   app.setErrorHandler(errorHandler);

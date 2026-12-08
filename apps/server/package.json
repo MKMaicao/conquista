@@ -20,10 +20,10 @@
     "@fastify/cookie": "^11.0.2",
     "@fastify/cors": "^11.3.0",
     "@fastify/rate-limit": "^10.2.1",
-    "drizzle-orm": "^0.36.4",
-    "fastify": "^5.2.0",
-    "socket.io": "^4.8.1",
-    "zod": "^3.24.1"
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.8",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

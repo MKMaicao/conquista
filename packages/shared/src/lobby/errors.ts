@@ -14,6 +14,7 @@ export const LOBBY_ERROR_CODES = [
   "GAME_ALREADY_STARTED",
   "INVALID_PAYLOAD",
   "UNAUTHORIZED",
+  "RATE_LIMITED",
 ] as const;
 
 export const LobbyErrorCodeSchema = z.enum(LOBBY_ERROR_CODES);
